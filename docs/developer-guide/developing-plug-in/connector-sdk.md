@@ -13,7 +13,7 @@ A connector links a device protocol or third-party API to ThingsPanel. New proje
 | Protocol | A device communicates directly with the connector | `templates/protocol-go`, TCP framing and a device simulator |
 | Third-party service | The connector calls an API using tenant credentials | `templates/service-go`, access point, discovery, reconciliation and a mock service |
 
-The first Connector Kit package will contain two standalone Go projects and an AI Skill. The pinned archive will be linked here upon release. See the [migration note](./customProtocol.md) for the legacy SDK.
+Download [Connector Kit v0.1.0-rc.3 (`.tar.gz`)](https://github.com/ThingsPanel/thingspanel-connector-kit/releases/download/v0.1.0-rc.3/thingspanel-connector-kit-v0.1.0-rc.3.tar.gz) and its [SHA-256 checksum](https://github.com/ThingsPanel/thingspanel-connector-kit/releases/download/v0.1.0-rc.3/thingspanel-connector-kit-v0.1.0-rc.3.tar.gz.sha256). This release candidate includes two standalone Go templates and an AI Skill. See the [migration note](./customProtocol.md) for the legacy SDK.
 
 ## Develop with the AI Skill
 

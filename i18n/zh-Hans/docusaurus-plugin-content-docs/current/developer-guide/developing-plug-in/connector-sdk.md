@@ -13,7 +13,7 @@ sidebar_position: 4
 | 协议接入 | 设备经 TCP 等协议与插件通信 | `templates/protocol-go`，TCP 报文、分帧与设备模拟器 |
 | 三方接入 | 插件使用租户凭据调用服务 API | `templates/service-go`，接入点表单、发现、绑定对账及模拟服务 |
 
-Connector Kit 首发包会同时提供两套独立的 Go 模板和 AI Skill。发布后从此处取得固定版本压缩包。现有旧版 SDK 项目的接口与配置见[迁移说明](./customProtocol.md)。
+下载 [Connector Kit v0.1.0-rc.3 候选版压缩包](https://github.com/ThingsPanel/thingspanel-connector-kit/releases/download/v0.1.0-rc.3/thingspanel-connector-kit-v0.1.0-rc.3.tar.gz)及其 [SHA-256 校验文件](https://github.com/ThingsPanel/thingspanel-connector-kit/releases/download/v0.1.0-rc.3/thingspanel-connector-kit-v0.1.0-rc.3.tar.gz.sha256)。压缩包包含两套独立的 Go 模板和 AI Skill。旧版 SDK 的接口与配置见[迁移说明](./customProtocol.md)。
 
 ## 用 AI 辅助开发
 
