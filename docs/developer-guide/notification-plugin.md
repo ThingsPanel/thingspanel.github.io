@@ -4,6 +4,8 @@ sidebar_position: 20
 
 # Build a notification plugin
 
+For a working example that covers packaging, signing, marketplace review and browser testing, follow [Publish a notification plugin](./notification-plugin-publishing.md).
+
 Notification plugins connect the platform's notification core to an external provider. The core owns tenant permissions, provider-account selection, notification strategies, scheduling, retries, and delivery records. A plugin implements one provider integration and can run independently; it does not need to use Encore.
 
 ```mermaid
