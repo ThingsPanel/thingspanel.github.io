@@ -19,7 +19,7 @@ title: Node-RED
 
 - 选择一台上报摄氏温度的测试设备。确认实例有权读取该设备的遥测数据。本例用数值字段 `temperature`。
 - 在通知中心为本租户新建测试策略，选择通道、接收人和 **直接通知**（`direct`）模板，点击 **保存并发布**，确认策略已启用并复制策略 ID。Node-RED 的消息来源为 `automation`，不能使用告警模板。
-- 请运维人员配置后端的 `NOTIFICATION_ENCORE_BASE_URL`、`NOTIFICATION_SOURCE_DEPLOYMENT_ID` 和 `NOTIFICATION_SERVICE_TOKEN`，使用私有证书时可设置 `NOTIFICATION_ENCORE_CA_FILE`。将允许使用的策略 ID 加入 `TP_NODE_RED_NOTIFY_GROUPS`。将实例 API Key 去掉末尾换行后的 SHA-256 小写十六进制摘要配置到 `TP_NODE_RED_NOTIFY_KEY_SHA256`，更换密钥时同步更新。节点保留了旧字段名 **通知组 ID**。在使用通知策略的新版平台，这里填写已启用的 **通知策略 ID**，无需发布旧版通知组。服务令牌和密钥只在服务端配置。
+- 启用原生自动化桥（`GOTP_AUTOMATION_MODE=native`），沿用已有的 `GOTP_AUTOMATION_BASE_URL`、`GOTP_AUTOMATION_TOKEN`、`GOTP_AUTOMATION_DEPLOYMENT_ID`。通知服务令牌仅保留在 Encore。后端通过 `TP_NODE_RED_TENANT_ID` 绑定实例租户。将允许使用的策略 ID 加入 `TP_NODE_RED_NOTIFY_GROUPS`。将实例 API Key 去掉末尾换行后的 SHA-256 小写十六进制摘要配置到 `TP_NODE_RED_NOTIFY_KEY_SHA256`，更换密钥时同步更新。节点保留了旧字段名 **通知组 ID**。在使用通知策略的新版平台，这里填写已启用的 **通知策略 ID**，无需发布旧版通知组。服务令牌和密钥只在服务端配置。
 - 先选用隔离测试通道。接入真实通道后，每条符合条件的上报都可能通知收件人。
 
 ## 从空白流程开始
