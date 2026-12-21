@@ -76,3 +76,4 @@ sidebar_position: 3
 配置设备自动激活、设备在线设置、删除设备配置
 
 ![descript](./images/image65.png)
+查看[算法中心](./algorithm-center.md)，了解模板继承、设备单独配置和运行日志。

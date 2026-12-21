@@ -116,3 +116,5 @@ sidebar_position: 1
 角色权限只决定用户能否访问页面和使用功能，设备详情中的用户绑定决定用户能看到和操作哪些设备。
 
 ![设备详情中的用户授权](./images/device-detail-management-isolation-20260919.png)
+
+查看[算法中心](./algorithm-center.md)，了解模板继承、设备单独配置和运行日志。

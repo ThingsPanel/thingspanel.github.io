@@ -113,3 +113,5 @@ In the Enterprise Edition, go to **Device Management → Device Details → User
 Role permissions determine whether the user can access a page or feature. The user binding on device details determines which devices the user can see and operate.
 
 ![User authorization in device details](./images/device-detail-management-isolation-20260919.png)
+
+See [Algorithm Center](./algorithm-center.md) for template inheritance, device overrides and run logs.

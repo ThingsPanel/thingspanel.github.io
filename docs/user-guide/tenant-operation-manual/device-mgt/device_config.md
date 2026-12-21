@@ -75,3 +75,4 @@ sidebar_position: 3
 - Configure auto-activation, online settings, delete device template.
 
 ![Device Settings](./images/image65.png)
+See [Algorithm Center](./algorithm-center.md) for template inheritance, device overrides and run logs.
