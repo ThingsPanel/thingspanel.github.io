@@ -9,7 +9,7 @@ title: Node-RED
 
 ## 安装并打开编辑器
 
-1. 请运维人员先按[托管部署指南](https://github.com/ThingsPanel/thingspanel-node-red)准备支持 Node-RED 的社区版后端、安装器 Agent、匹配主机架构的集成包、独立数据卷和应用凭据。主机需支持 Docker Compose、Python 3 和 htpasswd。远程访问需配置 HTTPS、WebSocket 和允许平台嵌入的编辑器地址。
+1. 平台运维人员按 [0.1.4 托管部署指南](https://github.com/ThingsPanel/thingspanel-node-red/releases/tag/v0.1.4) 一次性准备安装代理、Docker Compose、原生自动化桥和支持 WebSocket 的 HTTPS 入口。
 2. 使用指定租户的管理员账号直接登录。打开[插件市场](https://r.thingspanel.cn/marketplace/plugins)，选择 **应用集成 → Node-RED → 查看详情 → 前往平台安装**。核对自己的 ThingsPanel 地址，点击 **打开平台**。
 3. 在 **本地管理** 弹窗点击 **一键安装**。如果弹窗未自动打开，点击 **资源中心** 页头的 **管理 Node-RED**，该按钮仅对有管理权限的用户显示。状态变为 **已启用** 后，从 **自动化 → Node-RED** 打开内嵌编辑器。托管实例无需再次登录。已有外部实例可能需要单独登录。
 
@@ -18,8 +18,8 @@ title: Node-RED
 ## 准备测试设备和通知策略
 
 - 选择一台上报摄氏温度的测试设备。确认实例有权读取该设备的遥测数据。本例用数值字段 `temperature`。
-- 在通知中心为本租户新建测试策略，选择通道、接收人和 **直接通知**（`direct`）模板，点击 **保存并发布**，确认策略已启用并复制策略 ID。Node-RED 的消息来源为 `automation`，不能使用告警模板。
-- 启用原生自动化桥（`GOTP_AUTOMATION_MODE=native`），沿用已有的 `GOTP_AUTOMATION_BASE_URL`、`GOTP_AUTOMATION_TOKEN`、`GOTP_AUTOMATION_DEPLOYMENT_ID`。通知服务令牌仅保留在 Encore。后端通过 `TP_NODE_RED_TENANT_ID` 绑定实例租户。将允许使用的策略 ID 加入 `TP_NODE_RED_NOTIFY_GROUPS`。将实例 API Key 去掉末尾换行后的 SHA-256 小写十六进制摘要配置到 `TP_NODE_RED_NOTIFY_KEY_SHA256`，更换密钥时同步更新。节点保留了旧字段名 **通知组 ID**。在使用通知策略的新版平台，这里填写已启用的 **通知策略 ID**，无需发布旧版通知组。服务令牌和密钥只在服务端配置。
+- 在通知中心为本租户选择已有直接通知策略，或新建测试策略，选择通道、接收人和 **直接通知**（`direct`）模板，点击 **保存并发布**，确认策略已启用。Node-RED 的消息来源为 `automation`，不能使用告警模板。
+- 托管安装自动创建专用 API 密钥。后端与代理共用 `TP_API_KEY_FILE`，租户无需填写密钥或摘要。升级保留已部署的流程、原密钥及已有策略授权限制。升级前请先部署画布中尚未保存的修改。
 - 先选用隔离测试通道。接入真实通道后，每条符合条件的上报都可能通知收件人。
 
 ## 从空白流程开始
@@ -31,7 +31,7 @@ title: Node-RED
 | ThingsPanel → 设备上报 | 选择托管平台连接，加载设备列表并选择测试温度计。 |
 | switch | 属性类型选 `msg`，字段填 `payload.temperature`。条件选 `>`，右侧类型选数字，填 `35`。 |
 | template | 写入 `msg.payload`，使用 Mustache 模板，输出纯文本。正文见下方。 |
-| ThingsPanel → 通知中心 | 选择同一个平台，在「通知组 ID」中填写已授权的策略 ID，标题填「测试温度计高温提醒」。 |
+| ThingsPanel → 通知中心 | 使用托管连接，下拉选择已发布的直接通知策略。只有一条可用策略时自动选中。核对接收人后，标题填「测试温度计高温提醒」。 |
 | debug | 拖入三个，均显示 `msg.payload`，分别命名为「实时温度」「受理结果」「异常结果」。 |
 
 将下列内容粘贴到 template 节点。
