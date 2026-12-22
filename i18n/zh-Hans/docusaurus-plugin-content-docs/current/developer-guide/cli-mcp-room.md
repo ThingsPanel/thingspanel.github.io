@@ -6,13 +6,15 @@ description: 让 AI 接入 Modbus TCP 环境仪，检查遥测是否更新，安
 
 # 用 CLI 和 MCP 搭建机房监测
 
-温度一直是 24℃，怎样确认仪表还在采集？本教程用 tpctl 连续读取两轮温度、湿度和气压，再让 MCP 客户端核对同一台设备。最后只给这台设备启用高温告警。
+给下一间机房接入同款仪表时，可以复用部署步骤。每间机房单独保存配置和状态，验收时先核对大屏绑定的设备编号，再确认数据仍在更新。
+
+本教程用 tpctl 连续读取两轮温度、湿度和气压，再让 MCP 客户端核对同一台设备。最后只给这台设备启用高温告警。
 
 <video controls preload="none" poster="/img/modbus-room/tpctl.png" src="/videos/tpctl-room.mp4" width="100%" title="CLI 与 MCP 接入模拟机房环境仪"></video>
 
 从[正式版下载页](https://github.com/ThingsPanel/thingspanel-mcp/releases/tag/v0.3.0)选择系统和架构，核对 SHA256SUMS，将程序改名为 `tpctl`（Windows 用 `tpctl.exe`）并放入 PATH。macOS 和 Linux 先执行 `chmod +x tpctl`。独立 MCP 用 `pipx install https://github.com/ThingsPanel/thingspanel-mcp/releases/download/v0.3.0/thingspanel_mcp-0.3.0-py3-none-any.whl` 安装，机房桥接需要 POSIX 权限。
 
-视频演示接入和大屏验证，告警保持停用。下面的告警命令使用 **tpctl 3.0.0 和独立 MCP 0.3.0**。先执行 `tpctl version` 和 `tpctl room --help`。没有这些命令时，可先用[界面教程](../device-connectivity/modbus-room.md)接入。
+视频演示如何让 AI 接入一台模拟仪表、绑定大屏并核对读数。告警保留为停用的草稿。下面的告警命令使用 **tpctl 3.0.0 和独立 MCP 0.3.0**。先执行 `tpctl version` 和 `tpctl room --help`。没有这些命令时，可先用[界面教程](../device-connectivity/modbus-room.md)接入。
 
 ## 现场准备
 
