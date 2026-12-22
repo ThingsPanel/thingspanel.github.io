@@ -8,6 +8,8 @@ sidebar_position: 4
 
 This section requires matching Community frontend, backend, installation agent and plugin builds. Check the installed version under **Resource Center → Plugins → Device access**. Version 1.0.1 supports the gateway workflow.
 
+[Server room monitoring tutorial](./modbus-room.md) · [Network access and proposed policy](../developer-guide/developing-plug-in/network-access.md)
+
 ### Choose the device type
 
 | Communication | Device type | Per-device settings |
