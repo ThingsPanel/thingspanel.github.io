@@ -4,6 +4,9 @@ sidebar_position: 4
 
 # ModBus RTU接入
 
+使用 TCP 仪表或 DTU 时，请参阅 [Modbus TCP 直连和网关接入](./modbus-tcp-direct.md)。
+
+
 ## 前置条件
 
 安装Modbus设备接入服务，并在系统管理员注册设备接入服务

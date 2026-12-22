@@ -4,6 +4,46 @@ sidebar_position: 4
 
 # Modbus TCP Direct
 
+## Community Modbus plugin 1.0.2 release candidate
+
+This section requires matching Community frontend, backend, installation agent and plugin builds. Check the installed version under **Resource Center → Plugins → Device access**. Version 1.0.1 supports the gateway workflow. The candidate may be unavailable in the public catalog.
+
+### Choose the device type
+
+| Communication | Device type | Per-device settings |
+|---|---|---|
+| The meter listens on a TCP port reachable from the plugin | Direct device | Private IPv4 address, port and unit ID |
+| A DTU connects to the platform and sends a registration packet | Gateway and gateway subdevice | Registration packet on the gateway, parent gateway and unit ID on the child |
+
+Select **Modbus TCP** in both workflows. Templates hold reusable register commands. Neither workflow requires MQTT topic mapping. Direct mode in this candidate supports read-only function code 03 (holding registers).
+
+### Connect a meter directly
+
+1. As a platform administrator, install or upgrade Modbus in the Resource Center and verify the plugin is enabled and healthy. The operator must provide a network route from the plugin to the device, authorize the tenant and target on the backend using `TP_MODBUS_DIRECT_ALLOWED_TENANTS` and `TP_MODBUS_DIRECT_ALLOWED_TARGETS` and list approved private IPv4 endpoints in `MODBUS_DIRECT_ALLOWED_TARGETS`. Separate entries with commas, for example `192.168.1.100:502,192.168.1.101:502`. Unlisted endpoints are excluded from polling.
+2. In the tenant, open **Device access → Device templates → Create**, choose **Direct device → Modbus TCP** and enter the commands below. Group consecutive addresses with the same type in one row. Add another row for each separate range or interval.
+3. Save the template. In **Device management**, create a device manually and select the template. Enter the IP address, port (typically 502) and unit ID (1 through 247). Reuse the template across meters with different endpoints.
+4. Allow time for registration, authorization and the first poll. Check collection results on the creation screen, then open **Device details → Telemetry**. Verify timestamps advance even if the values stay constant.
+
+| Function | Start | Quantity | Type | Identifiers | Interval (s) | Byte order |
+|---|---:|---:|---|---|---:|---|
+| 03 | 10 | 2 | uint16 | temperature,humidity | 10 | BIG |
+| 03 | 90 | 1 | uint16 | pressure | 15 | BIG |
+
+Enter zero-based wire addresses. If the manual labels the first holding register 40001, the wire address is typically 0. Confirm the convention in the device manual. Quantity counts 16-bit registers. One float32 needs two registers. Use unique identifiers.
+
+### Keep gateway devices connected
+
+Create separate Modbus TCP gateway and subdevice templates. Add polling commands to the subdevice template. Create the gateway with its DTU registration packet, then select that gateway and the unit ID when creating the subdevice. Check telemetry on the subdevice after the DTU connects.
+
+New direct and subdevice templates use data activity to determine connectivity. The default timeout is three times the longest interval, clamped to 60–86400 seconds. Existing templates retain their settings.
+
+---
+
+## Legacy standalone Modbus TCP access service
+
+The following screenshots, address merging, write controls and connection-tab settings apply to the legacy service only.
+
+
 ## 1. Functional Overview
 
 ThingsPanel's Modbus TCP access service supports direct connection to industrial devices, automatically collecting data and reporting to the platform. Key features:
