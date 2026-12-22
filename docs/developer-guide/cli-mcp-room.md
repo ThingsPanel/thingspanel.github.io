@@ -10,7 +10,9 @@ A temperature card can stay at 24 °C after polling stops. Check that the timest
 
 <video controls preload="none" poster="/img/modbus-room/tpctl.png" src="/videos/tpctl-room.mp4" width="100%" title="Modbus room demo in Mandarin with Chinese captions"></video>
 
-The recording ends with a disabled alarm. The activation steps below require **tpctl 3.0.0-rc.2 and standalone MCP 0.3.0rc2**, both release candidates. Check `tpctl version` and `tpctl room --help`. If unavailable, use the [web console guide](../device-connectivity/modbus-room.md).
+[Download tpctl](https://github.com/ThingsPanel/thingspanel-mcp/releases/tag/v0.3.0) for your OS and CPU, verify SHA256SUMS, rename to `tpctl` (`tpctl.exe` on Windows) and put it on PATH. Run `chmod +x tpctl` on macOS and Linux. Install standalone MCP with `pipx install thingspanel-mcp==0.3.0`. The room bridge requires POSIX permissions.
+
+The recording ends with a disabled alarm. The activation steps below require **tpctl 3.0.0 and standalone MCP 0.3.0**. Check `tpctl version` and `tpctl room --help`. If unavailable, use the [web console guide](../device-connectivity/modbus-room.md).
 
 ## Prepare the target
 
