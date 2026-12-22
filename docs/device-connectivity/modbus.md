@@ -4,6 +4,9 @@ sidebar_position: 4
 
 # Modbus RTU
 
+For TCP meters and DTUs, see [Modbus TCP direct and gateway access](./modbus-tcp-direct.md).
+
+
 ## Prerequisites
 
 Install Modbus Device Connectivity Service and register the service as System Admin.
