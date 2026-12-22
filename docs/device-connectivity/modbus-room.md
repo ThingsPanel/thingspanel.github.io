@@ -56,3 +56,5 @@ In **Resource Center → Dashboard templates → Local**, create a dashboard fro
 Our test tenant had another instrument with identical register settings. The imported template matched the newly created device. The three cards and history chart used its readings.
 
 A flat line can indicate constant temperature. In this run, the value stayed at 24 °C while all three timestamps advanced from 12:57:21 to 12:57:31. Checking timestamps in the telemetry tab confirms that polling is still active.
+
+For automated deployment, verification and alarm recovery, see [CLI and MCP room monitoring](../developer-guide/cli-mcp-room.md).
