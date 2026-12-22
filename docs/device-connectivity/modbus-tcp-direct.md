@@ -4,9 +4,9 @@ sidebar_position: 4
 
 # Modbus TCP Direct
 
-## Community Modbus plugin 1.0.2 release candidate
+## Community Modbus plugin 1.0.2
 
-This section requires matching Community frontend, backend, installation agent and plugin builds. Check the installed version under **Resource Center → Plugins → Device access**. Version 1.0.1 supports the gateway workflow. The candidate may be unavailable in the public catalog.
+This section requires matching Community frontend, backend, installation agent and plugin builds. Check the installed version under **Resource Center → Plugins → Device access**. Version 1.0.1 supports the gateway workflow.
 
 ### Choose the device type
 
@@ -15,7 +15,7 @@ This section requires matching Community frontend, backend, installation agent a
 | The meter listens on a TCP port reachable from the plugin | Direct device | Private IPv4 address, port and unit ID |
 | A DTU connects to the platform and sends a registration packet | Gateway and gateway subdevice | Registration packet on the gateway, parent gateway and unit ID on the child |
 
-Select **Modbus TCP** in both workflows. Templates hold reusable register commands. Neither workflow requires MQTT topic mapping. Direct mode in this candidate supports read-only function code 03 (holding registers).
+Select **Modbus TCP** in both workflows. Templates hold reusable register commands. Neither workflow requires MQTT topic mapping. Direct mode in this version supports read-only function code 03 (holding registers).
 
 ### Connect a meter directly
 
