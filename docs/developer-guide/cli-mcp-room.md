@@ -6,13 +6,13 @@ description: Connect a Modbus TCP room sensor, check fresh readings and test ala
 
 # Monitor a server room with tpctl and MCP
 
-A temperature card can stay at 24 °C after polling stops. Check that the timestamps for temperature, humidity and pressure all advance across two samples.
+When you deploy the same sensor model in another room, repeat the workflow with a separate project file and state file. Verify that the dashboard points to the right device ID. A temperature card can stay at 24 °C after polling stops. Check that the timestamps for temperature, humidity and pressure all advance across two samples.
 
 <video controls preload="none" poster="/img/modbus-room/tpctl.png" src="/videos/tpctl-room.mp4" width="100%" title="Modbus room demo in Mandarin with Chinese captions"></video>
 
 [Download tpctl](https://github.com/ThingsPanel/thingspanel-mcp/releases/tag/v0.3.0) for your OS and CPU, verify SHA256SUMS, rename to `tpctl` (`tpctl.exe` on Windows) and put it on PATH. Run `chmod +x tpctl` on macOS and Linux. Install standalone MCP with `pipx install https://github.com/ThingsPanel/thingspanel-mcp/releases/download/v0.3.0/thingspanel_mcp-0.3.0-py3-none-any.whl`. The room bridge requires POSIX permissions.
 
-The recording ends with a disabled alarm. The activation steps below require **tpctl 3.0.0 and standalone MCP 0.3.0**. Check `tpctl version` and `tpctl room --help`. If unavailable, use the [web console guide](../device-connectivity/modbus-room.md).
+The demo uses one simulated sensor and leaves the alarm disabled. The activation steps below require **tpctl 3.0.0 and standalone MCP 0.3.0**. Check `tpctl version` and `tpctl room --help`. If unavailable, use the [web console guide](../device-connectivity/modbus-room.md).
 
 ## Prepare the target
 
