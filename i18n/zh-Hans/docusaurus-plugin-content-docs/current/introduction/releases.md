@@ -4,6 +4,126 @@ sidebar_position: 9
 
 # 更新记录
 
+## ThingsPanel v1.4.8
+
+发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.8) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.8)
+
+资源中心支持安装通用通知插件、验证签名、授权租户和配置渠道。升级时请同步更新前端、后端、通知核心和安装器。
+
+## ThingsPanel v1.4.7
+
+发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.7) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.7)
+
+修复企业微信群机器人账号无法校验和保存的问题，支持在页面配置模拟模式和 Webhook。
+
+## ThingsPanel v1.4.6
+
+发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.6) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.6)
+
+新增企业微信群机器人插件安装、租户授权和卸载功能。此版本无法在页面创建账号，请升级至完整的 v1.4.7 或更高版本。
+
+## ThingsPanel v1.4.5
+
+发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.5) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.5)
+
+新增阿里云语音通知，支持手机收件组和文本模板。首次测试建议选择模拟模式，公共和专属模式会实际拨号，可能产生费用。
+
+## ThingsPanel v1.4.4
+
+发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.4) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.4)
+
+保存阿里云短信策略前校验模板，自动查询已受理短信的发送回执。插件详情页增加安装状态和版本信息。
+
+## ThingsPanel v1.4.3
+
+发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.3) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.3)
+
+支持安装钉钉和阿里云短信签名插件，可在通知中心配置渠道和模板。
+
+## ThingsPanel 前端 v1.4.2
+
+发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.2)
+
+新增通知中心页面，支持管理通知策略版本、追踪告警与恢复通知，配置 SMTP、UniPush 和 Webhook。
+
+## ThingsPanel 前端 v1.4.1.1
+
+发布日期：2026-12-16 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.1.1)
+
+修复看板告警颜色和级别显示错误。多条告警并存时，按当前未恢复告警中的最高级别显示。
+
+## ThingsVis v1.0.25.1
+
+发布日期：2026-12-16 · [ThingsVis](https://github.com/ThingsPanel/thingsvis/releases/tag/v1.0.25.1)
+
+修复实时告警列表误显示示例数据的问题。
+
+## ThingsPanel v1.4.1
+
+发布日期：2026-12-11 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.1) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.1)
+
+减少 MQTT 设备重连时的数据库写入，区分命令发送失败和设备回执超时。插件目录加载失败后可查看原因并重试。
+
+## ThingsVis v1.0.25
+
+发布日期：2026-12-11 · [ThingsVis](https://github.com/ThingsPanel/thingsvis/releases/tag/v1.0.25)
+
+修复摄像头控制组件和视频组件同时使用时的播放器冲突，以及切换设备后告警颜色和记录未及时刷新的问题。
+
+## ThingsPanel v1.4.0.1
+
+发布日期：2026-11-26 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.0.1) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.0.1)
+
+更新默认邮箱和 App 通知插件的配置与健康检查。
+
+## ThingsPanel v1.4.0
+
+发布日期：2026-11-19 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.0) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.0) · [前端变更](https://github.com/ThingsPanel/thingspanel-frontend-community/compare/v1.3.0...v1.4.0) · [后端变更](https://github.com/ThingsPanel/thingspanel-backend-community/compare/v1.3.0...v1.4.0)
+
+新增设备读数紧凑视图和数据转发管理页面，支持查看插件安装记录。
+
+## ThingsVis v1.0.24
+
+发布日期：2026-11-19 · [ThingsVis](https://github.com/ThingsPanel/thingsvis/releases/tag/v1.0.24)
+
+修复安全漏洞。
+
+## ThingsPanel v1.3.0
+
+发布日期：2026-10-29 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.3.0) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.3.0)
+
+新增原生物模型和 Encore 自动化服务，支持场景动作、定时执行、告警处理和通知联动。
+
+## ThingsPanel v1.2.12.1
+
+发布日期：前端 2026-10-13、后端 2026-10-14 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.2.12.1) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.2.12.1)
+
+修复资源中心注册页面跳转异常和模板安装报错。
+
+## ThingsPanel v1.2.12
+
+发布日期：2026-09-24 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.2.12) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.2.12)
+
+设备管理页可查看各分组的设备数量和未分组设备。优化设备卡片、筛选栏及窄屏布局。
+
+## ThingsVis v1.0.23
+
+发布日期：2026-09-24 · [ThingsVis](https://github.com/ThingsPanel/thingsvis/releases/tag/v1.0.23)
+
+新增租户默认可视化项目，支持配置画布主题色。历史曲线可绑定设备模型模板，并在运行时切换时间范围。
+
+## ThingsPanel v1.2.11
+
+发布日期：前端 2026-08-31、后端 2026-09-03 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.2.11) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.2.11)
+
+修复遥测枚举描述显示异常、保存时 ThingsVis 数据源执行模式被更改，以及移动端嵌入页面尺寸抖动的问题。
+
+## ThingsVis v1.0.22
+
+发布日期：2026-08-31 · [ThingsVis](https://github.com/ThingsPanel/thingsvis/releases/tag/v1.0.22)
+
+新增 MQTT 遥测模拟器，方便离线联调。简化仪表颜色配置，修复嵌入看板自适应时的抖动问题。
+
 ## ThingsVis-Ver1.0.21 更新日志
 发布日期：2026-08-21
 
