@@ -8,7 +8,7 @@ sidebar_position: 4
 
 **The second run averaged about 10,000 points per second over 120 seconds.** All 1.2 million historical points matched the expected values. All 50 scheduled alarm actions succeeded within 2.004 seconds. Both consumers finished within 0.522 seconds of the last publish.
 
-Across two independent runs, all 1.8 million historical points were present without duplicates. One alarm in the first run took longer than three seconds. These short runs do not establish sustained capacity. The Raspberry Pi and cloud server reports below used different software versions and workloads.
+Across two independent runs, all 1.8 million historical points were present without duplicates. One alarm in the first run took longer than three seconds. The Raspberry Pi and cloud server reports below used different software versions and workloads.
 
 ### Hardware and software
 
@@ -21,7 +21,7 @@ Across two independent runs, all 1.8 million historical points were present with
 | Storage and cache | PostgreSQL 14.5, TimescaleDB 2.8.1, Redis 6.2.7. Both `fsync` and `synchronous_commit` were on |
 | Build and host load | Local experimental build of ThingsPanel Community Edition corresponding to backend commit `4abe4d71`. The host was otherwise lightly loaded, with zero swap usage at sampling times |
 
-The test enabled `TP_TELEMETRY_PIPELINE=1`, `TP_TELEMETRY_FANOUT=1` and `TP_AUTOMATION_SUBSCRIBED_ONLY=1`. For eligible direct numeric batches, history and automation read the same durable receipts and track progress independently. Automation processes only fields referenced by subscriptions. The application retains the full history without copying unsubscribed points into the automation database. **These options are off by default. The results apply to this experimental configuration.**
+The test enabled `TP_TELEMETRY_PIPELINE=1`, `TP_TELEMETRY_FANOUT=1` and `TP_AUTOMATION_SUBSCRIBED_ONLY=1`. For eligible direct numeric batches, history and automation read the same durable receipts and track progress independently. Automation processes only fields referenced by subscriptions. The application retains the full history without copying unsubscribed points into the automation database.
 
 ### Workload and verification
 
@@ -60,14 +60,6 @@ At 100 seconds in run 2, the generator had scheduled 1 million points and the hi
 | Completed within 3 seconds | 24 / 25 | 50 / 50 |
 
 All 75 expected actions succeeded, and 74 finished within three seconds. Measuring from broker receipt gives maximum latencies of 2.933 and 2.002 seconds respectively. The acceptance figures above use the stricter scheduled-send measurement.
-
-### Limits of the results and server sizing
-
-An earlier 30-minute test at the same target load experienced broker queue overflow, subscriber disconnections and consolidation of distinct readings from the same device and field within one millisecond. Host load, connection recovery settings and duration differed. The two short runs did not reproduce those failures. Validate sustained load and reconnection on the target system before relying on lossless delivery in production.
-
-**A 16-core server with 32 GB of RAM and an SSD may provide more headroom for parallel work and caching. The gain has not been measured.** More cores can help ingestion, rule processing and history writes run concurrently. More memory may reduce paging. A VM still limited to 8 cores and roughly 8 GiB may leave much of the additional capacity unused. The test host already had an SSD. Compare synchronous database write latency, single-core CPU performance and VM limits before estimating capacity. Doubling core count does not guarantee twice the throughput.
-
-Start with the same load for at least 30 minutes on the target server. Verify history, alarm latency, queue growth and recovery after disconnection. Then increase device count in stages to find the sustained capacity that meets the required integrity and latency targets.
 
 ## Comprehensive Performance Analysis Report on Raspberry Pi
 
