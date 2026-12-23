@@ -14,7 +14,7 @@ sidebar_position: 3
 6. Mobile App support for Android and iOS; can also be published as WeChat Mini Programs.
 7. Supports Single-node and Cluster deployment (Cluster supports High Availability & High Concurrency).
 8. Compatible with open-source and domestic databases: PostgreSQL, TimescaleDB, TDengine, Tencent TDSQL, Alibaba PolarDB, KingBase, Dameng Database, etc.
-9. High-performance Middleware: MQTT Brokers (EMQ, VerneMQ, GMQTT), Redis/NoSQL for caching.
+9. High-performance Middleware: MQTT Brokers (Mosquitto), Redis/NoSQL for caching.
 10. Hardware agnostic: Deploys on everything from Set-top Boxes (1 Core 1G) and Raspberry Pis to large servers.
 11. **Security**: Compliant with **MLPS Level 3**.
 12. Performance: Supports millisecond-level high-frequency and million-point high-concurrency data writes.
@@ -273,7 +273,7 @@ See the [system administrator notification guide](../user-guide/system-admin-ope
    - **Node.js**.
    - **Databases**: PostgreSQL, TimescaleDB, TDengine, Cassandra, TDSQL, PolarDB, KingBase.
    - **Nginx**.
-   - **Brokers**: GMQTT, VerneMQ.
+   - **Brokers**: Mosquitto.
    - **Cache**: Redis.
    - **Monitoring**: Prometheus.
    - **Security**: DeepSource.

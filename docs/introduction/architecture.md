@@ -20,7 +20,7 @@ See the architecture diagram and key components below.
 
 - **Device Connectivity Service**: ThingsPanel supports various communication protocols including Modbus, HTTP, TCP, OPC-UA, etc., connecting to IoT devices via corresponding connectivity services. This design helps users easily expand to new devices and protocols, ensuring compatibility with a vast array of IoT devices.
 
-- **MQTT Broker Cluster**: Integrates with high-performance MQTT Brokers like VerneMQ and GMQTT to provide reliable messaging services for IoT devices. Users can select the appropriate Broker based on their needs.
+- **MQTT Broker**: Uses Mosquitto to provide reliable messaging services for IoT devices. Users can select the appropriate Broker based on their needs.
 
 - **Database**: Supports distributed databases like Cassandra and TDengine. This provides high availability, scalability, and flexibility for data storage, offering an efficient and reliable solution for IoT data.
 

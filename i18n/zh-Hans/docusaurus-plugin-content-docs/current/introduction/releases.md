@@ -4,6 +4,8 @@ sidebar_position: 9
 
 # 更新记录
 
+> 当前社区版使用 Mosquitto。下文保留当时版本实际使用的 MQTT 服务名称。
+
 ## ThingsPanel v1.4.8
 
 发布日期：2026-12-20 · [前端](https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.8) · [后端](https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.8)

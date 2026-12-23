@@ -62,6 +62,8 @@ At 100 seconds in run 2, the generator had scheduled 1 million points and the hi
 All 75 expected actions succeeded, and 74 finished within three seconds. Measuring from broker receipt gives maximum latencies of 2.933 and 2.002 seconds respectively. The acceptance figures above use the stricter scheduled-send measurement.
 
 ## Comprehensive Performance Analysis Report on Raspberry Pi
+> The current community edition uses Mosquitto. Broker names below refer to the versions documented at the time.
+
 
 ### Conclusion
 

@@ -115,10 +115,18 @@ For Windows environments, please install `Docker Desktop` and `git`.
 - **Docker Volume Names**
 
   ```bash
-  go
-  gmqtt
-  nginx
+  docker compose config --volumes
   ```
+
+Mosquitto stores data in `mosquitto_data` mounted at `/mosquitto/data`.
+
+ThingsPanel uses Mosquitto. In the [official Compose deployment](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml), `broker-owner` publishes port 1883 and `mosquitto` shares its network. Devices connect to the host address and published port. Run these checks in the deployment directory:
+
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
+```
+
 
 ## View Container Logs
 

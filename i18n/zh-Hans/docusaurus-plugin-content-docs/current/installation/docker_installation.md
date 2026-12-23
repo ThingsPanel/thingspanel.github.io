@@ -115,10 +115,18 @@ windows环境下请安装 `Docker Desktop`和 `git`。
 - **docker数据卷名**
 
   ```bash
-  go
-  gmqtt
-  nginx
+  docker compose config --volumes
   ```
+
+Mosquitto 数据卷为 `mosquitto_data`，挂载到 `/mosquitto/data`。
+
+ThingsPanel 使用 Mosquitto。[官方 Compose 配置](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml)由 `broker-owner` 映射宿主机端口（默认 1883），`mosquitto` 与它共享网络。设备连接服务器地址和映射端口。在部署目录执行以下命令检查两个服务。
+
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
+```
+
 
 ## 查看容器运行日志
 

@@ -2,10 +2,20 @@
 sidebar_position: 4
 ---
 
-# 树莓派源码安装
- # ThingsPanel 树莓派安装指南
+# 树莓派安装
 
-本文档详细介绍了如何在树莓派上安装和配置 ThingsPanel 物联网平台。
+新安装请先确认目标版本的镜像支持树莓派的 CPU 架构，再按[快速安装](../quick_start/quick_start.md)部署。
+
+ThingsPanel 使用 Mosquitto。[官方 Compose 配置](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml)由 `broker-owner` 映射宿主机端口（默认 1883），`mosquitto` 与它共享网络。设备连接服务器地址和映射端口。在部署目录执行以下命令检查两个服务。
+
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
+```
+
+:::caution 以下内容仅适用于旧版安装
+以下旧版 PM2 脚本无法配置当前版本的 Mosquitto 服务。
+:::
 
 ## 目录
 
@@ -126,7 +136,7 @@ chmod +x install_thingspanel_rpi.sh
 6. 安装 Go 环境（如果需要）
 7. 安装 Redis 数据库
 8. 安装 TimescaleDB 数据库
-9. 安装 GMQTT 消息代理
+9. 安装旧版 MQTT 消息代理
 10. 安装 ThingsPanel 后端服务
 11. 安装 ThingsPanel 前端（包括 Nginx 配置）
 
@@ -154,8 +164,8 @@ ThingsPanel安装完成!
 | --- | --- |
 | `-y, --yes` | 自动模式，所有提示默认选择 yes |
 | `-a, --auto` | 完全自动模式，不显示任何提示，自动安装所有组件 |
-| `-c, --components` | 指定要安装的组件，用逗号分隔 (redis,timescaledb,gmqtt,backend,frontend) |
-| `-s, --skip` | 指定要跳过的组件，用逗号分隔 (redis,timescaledb,gmqtt,backend,frontend) |
+| `-c, --components` | 指定要安装的组件，用逗号分隔 (redis,timescaledb,backend,frontend) |
+| `-s, --skip` | 指定要跳过的组件，用逗号分隔 (redis,timescaledb,backend,frontend) |
 | `-v, --verbose` | 详细模式，即使在自动模式下也显示所有输出 |
 | `-p, --prebuilt` | 使用预编译的二进制文件（默认选项） |
 | `-b, --build` | 从源码编译（不推荐在低性能设备上使用） |
@@ -182,16 +192,6 @@ ThingsPanel 树莓派版包含以下核心组件：
 - 用户名: postgres
 - 密码: postgresThingsPanel
 - 数据目录: /home/pi/thingspanel/timescaledb/data
-
-### GMQTT
-
-MQTT 消息代理，用于设备通信，通过 PM2 管理的服务。
-
-- 端口: 1883
-- 超级用户名: root
-- 超级用户密码: root
-- 设备接入服务密码: plugin
-- 安装目录: /home/pi/thingspanel/thingspanel-gmqtt
 
 ### 后端服务
 
@@ -242,16 +242,7 @@ pm2 logs backend
 
 ### 3. 设备无法连接 MQTT 服务
 
-```bash
-# 检查 GMQTT 服务状态
-pm2 status gmqtt
-
-# 重启 GMQTT 服务
-pm2 restart gmqtt
-
-# 查看 GMQTT 日志
-pm2 logs gmqtt
-```
+新版部署请按页首命令检查 Mosquitto 日志。旧版请用 `pm2 list` 确认进程名称，再用 `pm2 logs <进程名>` 查看日志。
 
 ### 4. 数据库连接问题
 

@@ -4,6 +4,8 @@ sidebar_position: 9
 
 # Release Notes
 
+> The current community edition uses Mosquitto. Broker names below refer to the versions documented at the time.
+
 ## ThingsVis-Ver1.0.21 Release Notes
 Release date: 2026-08-21
 

@@ -90,6 +90,6 @@ ThingsPanel的插件主要有如下几类，分别是：
   *  KingBase：人大金仓
 * Nginx：高性能Web服务器。
 * MQTT broker
-  * GMQTT：高性能消息队列处理。
+  * Mosquitto：负责设备与平台之间的 MQTT 消息收发。
   * VerneMQ：高性能分布式MQTT消息代理
 * Redis：NoSQL缓存数据库

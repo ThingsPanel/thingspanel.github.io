@@ -74,9 +74,15 @@ You can choose one of the following two upgrade methods:
 
 #### Container and Service Mapping
 
-- **Frontend Service:** `thingspanel-vue:nginx`
-- **MQTT Service:** `thingspanel-gmqtt:gmqtt`
-- **Backend Service:** `thingspanel-go:go`
+ThingsPanel uses Mosquitto. In the [official Compose deployment](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml), `broker-owner` publishes port 1883 and `mosquitto` shares its network. Devices connect to the host address and published port. Run these checks in the deployment directory:
+
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
+```
+
+Keep `mosquitto_data` during upgrades. Update both broker services together using the same release.
+
 
 #### Modify Configuration and Version
 
@@ -112,7 +118,7 @@ If an exception occurs or the upgrade fails, you can refer to the following step
 
 ```bash
 # Step 1: Stop services connecting to the database (postgres must be kept running for subsequent queries)
-docker stop thingspanel-docker-backend-1 tp-images-test-gmqtt-1 tp-images-test-frontend-1
+docker compose stop backend mosquitto broker-owner frontend
 
 # Step 2: Rebuild database and initialize TimescaleDB extension
 docker exec -i thingspanel-docker-postgres-1 psql -U postgres << 'EOF'
@@ -147,5 +153,5 @@ After completing data recovery, restart the previously stopped services:
 
 ```bash
 # Start the related services stopped in the above process
-docker start thingspanel-docker-backend-1 tp-images-test-gmqtt-1 tp-images-test-frontend-1
+docker compose start backend mosquitto broker-owner frontend
 ```

@@ -16,7 +16,7 @@ flowchart LR
     A --> D[Redis 6]
     A --> E[TimescaleDB 14]
     
-    B & C & D & E --> F[GMQTT Installation]
+    B & C & D & E --> F[Mosquitto Installation]
     F --> G[ThingsPanel Backend]
     G --> H[ThingsPanel Frontend]
     
@@ -130,84 +130,22 @@ Choose one of the above commands based on your network environment.
 
 > **Note**: If you modify the database configuration, please update the backend configuration file (`./configs/conf.yml`) correspondingly.
 
-## 2. GMQTT Installation
+## 2. Set up Mosquitto
 
-GMQTT is the service for device message access. Device messages enter the platform via GMQTT, and the platform sends messages to devices via GMQTT.
+Use the [installer](../quick_start/quick_start.md) to prepare the broker and its authentication files. Use the same PostgreSQL database for the broker owner and the backend. Stop the packaged backend before starting your source build.
 
-1. Go to [GMQTT Repository](https://github.com/ThingsPanel/thingspanel-gmqtt)
-2. Star the repository.
-3. Download the source code. It is recommended to use `git clone`. (If git is not installed, download the zip package). Note the branch: `main` is the latest development branch. Check Tags for other versions.
+ThingsPanel uses Mosquitto. In the [official Compose deployment](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml), `broker-owner` publishes port 1883 and `mosquitto` shares its network. Devices connect to the host address and published port. Run these checks in the deployment directory:
 
-### Configuration Files
-
-```text
-./thingspanel-gmqtt/cmd/gmqttd/default_config.yml        -- System Configuration
-./thingspanel-gmqtt/cmd/gmqttd/thingspanel.yml           -- ThingsPanel Plugin Configuration
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
 ```
 
-`default_config.yml` explanation:
-```yml
-log:
-  level: info # Log level: debug | info | warn | error
-```
-
-`thingspanel.yml` explanation:
-```yml
-db:
-  redis:
-    # Redis connection string
-    conn: 127.0.0.1:6379
-    # Redis database number
-    db_num: 1
-    # Redis password
-    password: "redis"
-  psql:
-    psqladdr: "127.0.0.1"
-    psqlport: 5432
-    psqldb: ThingsPanel
-    psqluser: postgres
-    psqlpass: postgresThingsPanel
-mqtt:
-  # Password for root user
-  broker: localhost:1883
-  password: "root"
-  plugin_password: "plugin"
-```
-
-### Run Service (Recommended)
-
-Three methods are available:
-
-#### Direct Run
-
-```sh
-$ git clone https://github.com/ThingsPanel/thingspanel-gmqtt.git
-$ cd thingspanel-gmqtt/cmd/gmqttd
-$ go run . start -c default_config.yml
-```
-
-#### Managed by PM2 (Recommended)
-
-We recommend using PM2 to manage the service. (PM2 requires Node.js. Installation is simple, please search online if needed).
-
-1. `git clone https://github.com/ThingsPanel/thingspanel-gmqtt.git`
-2. `cd thingspanel-gmqtt/cmd/gmqttd`, create `gmqtt.sh` in this directory.
-3. Write `go run . start -c default_config.yml` into `gmqtt.sh`.
-4. `chmod 777 gmqtt.sh`
-5. `pm2 start gmqtt.sh` to start GMQTT. (After `pm2 save`, the process state will be saved and automatically restored after system reboot).
-
-#### Run via Docker
-
-```sh
-$ git clone https://github.com/ThingsPanel/thingspanel-gmqtt.git
-$ cd thingspanel-gmqtt
-$ docker build -t gmqtt .
-$ docker run -p 1883:1883 -p 8883:8883 -p 8082:8082 -p 8083:8083  -p 8084:8084  gmqtt
-```
+For a backend running on the host, use the mapped port. Inside Compose use `mosquitto:1883`. Replace the placeholders below with the installer’s `TP_MQTT_USER` and `TP_MQTT_PASSWORD`. Copy the matching broker owner URL, token and certificate settings from the installer, adjusting paths and addresses for the backend process.
 
 ## 3. ThingsPanel-Backend-Community Installation
 
-The platform uses a separated frontend-backend architecture. ThingsPanel-Backend-Community provides API services for the frontend and device onboarding services. It needs to connect to GMQTT and the database (ensure `./configs/conf.yml` matches the database username/password set during installation).
+The platform uses a separated frontend-backend architecture. ThingsPanel-Backend-Community provides API services for the frontend and device onboarding services. It needs to connect to Mosquitto and the database (ensure `./configs/conf.yml` matches the database username/password set during installation).
 
 1. Go to [ThingsPanel-Backend-Community Repository](https://github.com/ThingsPanel/thingspanel-backend-community)
 2. Star the repository.
@@ -271,14 +209,14 @@ grpc:
   tptodb_server: 127.0.0.1:50052
   tptodb_type: NONE
 
-# MQTT Server: gmqtt, vernemq
-mqtt_server: gmqtt
+mqtt_server: mosquitto
 
 mqtt:
-  access_address: 47.92.253.145:1883
-  broker: 127.0.0.1:1883 # Default localhost:1883
-  user: root # Default root
-  pass: root # Default root
+  input_profile: ingress_v1
+  access_address: YOUR_SERVER_IP:1883
+  broker: 127.0.0.1:1883
+  user: "<TP_MQTT_USER>"
+  pass: "<TP_MQTT_PASSWORD>"
   channel_buffer_size: 10000 # Default 10000
   write_workers: 1 # DB write threads, default 10
   # QoS: 0-At most once, 1-At least once, 2-Exactly once
@@ -341,7 +279,7 @@ ota:
 
 ### Run
 
-Start GMQTT, Redis, TimescaleDB first, then start thingspanel-backend-community:
+Start Mosquitto, Redis, TimescaleDB first, then start thingspanel-backend-community:
 
 ```sh
 $ git clone https://github.com/ThingsPanel/thingspanel-backend-community.git
@@ -392,7 +330,7 @@ pnpm build
 
 ## 5. Optional: Install Modbus Protocol Plugin
 
-Modbus-protocol-plugin facilitates the connection of Modbus devices, forwarding data to GMQTT for the platform.
+Modbus-protocol-plugin facilitates the connection of Modbus devices, forwarding data to Mosquitto for the platform.
 
 1. Go to [Modbus Protocol Plugin Repository](https://github.com/ThingsPanel/modbus-protocol-plugin)
 2. Star the repo.
@@ -410,9 +348,9 @@ Modbus-protocol-plugin facilitates the connection of Modbus devices, forwarding 
 server:
   address: 0.0.0.0:502 # Device onboarding address
 mqtt:
-  broker: 127.0.0.1:1883 # GMQTT Broker address
-  username: root
-  password: root
+  broker: 127.0.0.1:1883 # Mosquitto Broker address
+  username: "<MODBUS_MQTT_USER>"
+  password: "<MODBUS_MQTT_PASSWORD>"
   topic_to_publish: device/attributes # Publish topic
   topic_to_subscribe: plugin/modbus/# # Subscribe topic
   subscribe_pool: 100 # Concurrency pool

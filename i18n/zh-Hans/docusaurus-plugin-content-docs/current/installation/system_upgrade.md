@@ -45,52 +45,33 @@ docker cp thingspanel-docker-backend-1:/go/src/app/files   "$BACKUP_DIR/files"
    - 验证存储空间
    - 检查现有服务状态
 
-### 部分容器升级流程
+### 单独升级普通服务
 
-#### 1. 容器与卷的对应关系
-
-```bash
-前端服务: thingspanel-vue:nginx
-MQTT服务: thingspanel-gmqtt:gmqtt
-后端服务: thingspanel-go:go
-```
-
-#### 2. 升级步骤
-
-由于应用使用 Docker Compose 部署，推荐直接使用 `docker-compose` 命令对特定服务进行独立升级，无需手动查找容器 ID 或镜像 ID。
-
-1. **修改docker-compose.yml文件**
-
-与 ThingsPanel 社区版最新镜像版本比对（主要参考 [ThingsPanel 快速开始文档](https://docs.thingspanel.cn/zh-Hans/docs/quick_start) 中的 `docker-compose.yml` 文件）
-
-2. **升级目标服务**（以 `backend` 后端服务为例）
+在部署目录将镜像标签更新到目标版本。以下以后端为例，MQTT 服务请按下一节成对升级。
 
 ```bash
-# 1. 停止目标服务
-docker-compose stop backend
-
-# 2. 移除目标服务容器
-docker-compose rm -f backend
-
-# 3. 拉取该服务的最新镜像
-docker-compose pull backend
-
-# 4. 重新以守护态启动该服务
-docker-compose up -d backend
+docker compose pull backend
+docker compose up -d backend
+docker compose ps backend
 ```
 
-3. **清理系统碎片**（可选）
+### MQTT 服务升级流程
+
+ThingsPanel 使用 Mosquitto。[官方 Compose 配置](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml)由 `broker-owner` 映射宿主机端口（默认 1883），`mosquitto` 与它共享网络。设备连接服务器地址和映射端口。在部署目录执行以下命令检查两个服务。
 
 ```bash
-# 清理未被任何容器使用的构建缓存、悬空镜像和数据卷
-docker system prune -f
-docker volume prune -f
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
 ```
 
-:::tip 提示
-将上述命令中的 `backend` 替换为您需要单独升级的服务名称（如 `nginx`, `gmqtt`，请参考 `docker-compose.yml` 中的服务名称）。
-如果新版本使用相同的镜像标签（如 `:latest`），执行 `docker-compose pull <服务名>` 步即可拉取最新版本。
-:::
+升级时保留 `mosquitto_data` 数据卷。两个 MQTT 服务应使用同一发行版本，一起更新。
+
+```bash
+# 先将 Compose 文件和 .env 更新到目标版本，保留已有凭据
+docker compose pull broker-owner mosquitto
+docker compose up -d --force-recreate broker-owner mosquitto
+docker compose ps broker-owner mosquitto
+```
 
 ### 配置更新
 

@@ -74,9 +74,15 @@ docker cp thingspanel-docker-backend-1:/go/src/app/files   "$BACKUP_DIR/files"
 
 #### 容器与服务的对应关系
 
-- **前端服务:** `thingspanel-vue:nginx`
-- **MQTT服务:** `thingspanel-gmqtt:gmqtt`
-- **后端服务:** `thingspanel-go:go`
+ThingsPanel 使用 Mosquitto。[官方 Compose 配置](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml)由 `broker-owner` 映射宿主机端口（默认 1883），`mosquitto` 与它共享网络。设备连接服务器地址和映射端口。在部署目录执行以下命令检查两个服务。
+
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
+```
+
+升级时保留 `mosquitto_data` 数据卷。两个 MQTT 服务应使用同一发行版本，一起更新。
+
 
 #### 修改配置与版本
 
@@ -112,7 +118,7 @@ docker cp thingspanel-docker-backend-1:/go/src/app/files   "$BACKUP_DIR/files"
 
 ```bash
 # 第一步：停止连接数据库的服务（必须保留 postgres 以便执行后续语句）
-docker stop thingspanel-docker-backend-1 tp-images-test-gmqtt-1 tp-images-test-frontend-1
+docker compose stop backend mosquitto broker-owner frontend
 
 # 第二步：重建数据库并初始化 TimescaleDB 扩展
 docker exec -i thingspanel-docker-postgres-1 psql -U postgres << 'EOF'
@@ -147,5 +153,5 @@ docker cp "$BACKUP_DIR/files"   thingspanel-docker-backend-1:/go/src/app/
 
 ```bash
 # 启动上述过程中被停止的相关服务
-docker start thingspanel-docker-backend-1 tp-images-test-gmqtt-1 tp-images-test-frontend-1
+docker compose start backend mosquitto broker-owner frontend
 ```

@@ -15,8 +15,8 @@ https://github.com/ThingsPanel/thingspanel-frontend-community
 
 ## Core Components
 
-### GMQTT Broker
-https://github.com/ThingsPanel/gmqtt.git
+### Mosquitto Broker
+[ThingsPanel deployment configuration](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml) · [Eclipse Mosquitto](https://github.com/eclipse-mosquitto/mosquitto)
 
 ### HTTP Protocol Plugin
 https://github.com/ThingsPanel/thingspanel-adapter-http

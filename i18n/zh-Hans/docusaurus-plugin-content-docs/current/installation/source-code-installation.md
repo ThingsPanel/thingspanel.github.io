@@ -15,7 +15,7 @@ flowchart LR
     A --> D[Redis 6]
     A --> E[TimescaleDB 14]
     
-    B & C & D & E --> F[GMQTT 安装]
+    B & C & D & E --> F[Mosquitto 安装]
     F --> G[ThingsPanel 后台]
     G --> H[ThingsPanel 前台]
     
@@ -129,83 +129,22 @@ docker run --name timescaledb -d \
 
 > **注意**: 如修改了数据库配置，请相应修改后端配置文件(./configs/conf.yml)
 
-## 2. GMQTT安装
+## 2. 配置 Mosquitto
 
-GMQTT是平台接入设备消息的服务，设备消息通过GMQTT进入到平台，平台通过GMQTT发送消息给设备。
+通过[快速安装](../quick_start/quick_start.md)准备消息服务和认证文件。确保 broker-owner 和源码后端连接同一个 PostgreSQL 数据库。启动源码后端前，先停止安装包中的后端服务。
 
-1. 进入[GMQTT仓库](https://github.com/ThingsPanel/thingspanel-gmqtt)
-2. Star仓库
-3. 下载源代码,建议使用git clone下载源代码(未安装git，可直接下载仓库的zip包),注意代码分支,main为最新的开发分支.Tags列对应其他版本.
+ThingsPanel 使用 Mosquitto。[官方 Compose 配置](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml)由 `broker-owner` 映射宿主机端口（默认 1883），`mosquitto` 与它共享网络。设备连接服务器地址和映射端口。在部署目录执行以下命令检查两个服务。
 
-### 配置文件
-
-```text
-./thingspanel-gmqtt/cmd/gmqttd/default_config.yml        --系统配置 
-./thingspanel-gmqtt/cmd/gmqttd/thingspanel.yml        --ThingsPanel插件配置
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
 ```
 
-./thingspanel-gmqtt/cmd/gmqttd/default_config.yml说明：
-```yml
-log:
-  level: info # 日志级别 debug | info | warn | error
-```
-./thingspanel-gmqtt/cmd/gmqttd/thingspanel.yml说明：
-```yml
-db:
-  redis:
-    # redis 连接字符串
-    conn: 127.0.0.1:6379
-    # redis 数据库号
-    db_num: 1
-    # redis 密码
-    password: "redis"
-  psql:
-    psqladdr: "127.0.0.1"
-    psqlport: 5432
-    psqldb: ThingsPanel
-    psqluser: postgres
-    psqlpass: postgresThingsPanel
-mqtt:
-  # root用户的密码
-  broker: localhost:1883
-  password: "root"
-  plugin_password: "plugin"
-```
-
-### 直接运行服务（推荐）
-
-这里有三种方式可根据实际需要选择其中一种
-
-#### 直接运行
-
-```sh
-$ git clone https://github.com/ThingsPanel/thingspanel-gmqtt.git
-$ cd thingspanel-gmqtt/cmd/gmqttd
-$ go run . start -c default_config.yml
-```
-
-#### pm2托管（推荐）
-
-这里建议使用pm2托管（pm2的安装需要node.js环境，安装pm2的步骤非常简单，可百度自行查找）
-
-1. git clone https://github.com/ThingsPanel/thingspanel-gmqtt.git
-2. cd thingspanel-gmqtt/cmd/gmqttd，在这个目录下创建gmqtt.sh
-3. 将go run . start -c default_config.yml写入gmqtt.sh
-4. chmod 777 gmqtt.sh
-5. pm2 start gmqtt.sh即可启动gmqtt（pm2 save后会保存进程状态（运行或停止），在系统重启后会自动恢复到保存状态）
-
-#### Docker方式运行服务
-
-```sh
-$ git clone https://github.com/ThingsPanel/thingspanel-gmqtt.git
-$ cd thingspanel-gmqtt
-$ docker build -t gmqtt .
-$ docker run -p 1883:1883 -p 8883:8883 -p 8082:8082 -p 8083:8083  -p 8084:8084  gmqtt
-```
+后端在宿主机运行时使用映射端口，在 Compose 内使用 `mosquitto:1883`。下方用户名和密码占位符分别替换为安装器生成的 `TP_MQTT_USER` 和 `TP_MQTT_PASSWORD`。同步安装器中的 broker-owner 地址、令牌和证书配置，按后端运行位置调整地址和文件路径。
 
 ## 3. ThingsPanel-Backend-Community安装启动
 
-平台是前后端分离的架构，ThingsPanel-Backend-Community是平台的后端，给前端提供API服务（同时给设备接入服务提供API服务），需要连接GMQTT和数据库（注意修改./configs/conf.yml，与安装数据库时候设置的用户名密码保持一致）。
+平台是前后端分离的架构，ThingsPanel-Backend-Community是平台的后端，给前端提供API服务（同时给设备接入服务提供API服务），需要连接Mosquitto和数据库（注意修改./configs/conf.yml，与安装数据库时候设置的用户名密码保持一致）。
 
 1. 进入[ThingsPanel-Backend-Community仓库](https://github.com/ThingsPanel/thingspanel-backend-community)
 2. Star仓库(以下图片为示例，请进入ThingsPanel-Backend-Community仓库操作)
@@ -271,14 +210,14 @@ grpc:
   tptodb_server: 127.0.0.1:50052
   tptodb_type: NONE
 
-# mqtt服务：gmqtt、vernemq
-mqtt_server: gmqtt
+mqtt_server: mosquitto
 
 mqtt:
-  access_address: 47.92.253.145:1883
-  broker: 127.0.0.1:1883 # 默认localhost:1883
-  user: root # 默认root
-  pass: root # 默认root
+  input_profile: ingress_v1
+  access_address: YOUR_SERVER_IP:1883
+  broker: 127.0.0.1:1883
+  user: "<TP_MQTT_USER>"
+  pass: "<TP_MQTT_PASSWORD>"
   channel_buffer_size: 10000 # 默认10000
   write_workers: 1 # 消息队列入库线程数，默认10
   #消息服务质量 0：消息最多传递一次，如果当时客户端不可用，则会丢失该消息。1：消息传递至少 1 次。2：消息仅传送一次。
@@ -369,7 +308,7 @@ ota:
 
 ### 运行
 
-GMQTT、redis、TimescaleDB首先启动，再启动thingspanel-backend-community：
+Mosquitto、redis、TimescaleDB首先启动，再启动thingspanel-backend-community：
 
 ```sh
 $ git clone https://github.com/ThingsPanel/thingspanel-backend-community.git
@@ -420,7 +359,7 @@ $ go run .
 ```
 ## 5. 可选：安装Modbus-protocol-plugin
 
-Modbus-protocol-plugin是平台的设备接入服务，MODBUS协议的设备对接设备接入服务，设备接入服务将数据转发到GMQTT进入平台。
+Modbus-protocol-plugin是平台的设备接入服务，MODBUS协议的设备对接设备接入服务，设备接入服务将数据转发到Mosquitto进入平台。
 
 1. 进入[modbus-protocol-plugin仓库](https://github.com/ThingsPanel/modbus-protocol-plugin)
 2. Star仓库
@@ -438,9 +377,9 @@ Modbus-protocol-plugin是平台的设备接入服务，MODBUS协议的设备对�
 server:
   address: 0.0.0.0:502 # 设备接入地址
 mqtt:
-  broker: 127.0.0.1:1883 # gmqtt服务端地址
-  username: root
-  password: root
+  broker: 127.0.0.1:1883 # Mosquitto服务端地址
+  username: "<MODBUS_MQTT_USER>"
+  password: "<MODBUS_MQTT_PASSWORD>"
   topic_to_publish: device/attributes # 发送主题
   topic_to_subscribe: plugin/modbus/# # 订阅主题
   subscribe_pool: 100 # 客户端订阅处理并发数量

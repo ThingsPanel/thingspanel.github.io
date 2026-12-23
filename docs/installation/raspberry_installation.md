@@ -2,9 +2,20 @@
 sidebar_position: 4
 ---
 
-# Raspberry Pi Installation
+# Raspberry Pi installation
 
-This document details how to install and configure the ThingsPanel IoT platform on a Raspberry Pi.
+For a new installation, confirm that the release images support your Pi’s CPU architecture before following [Quick Start](../quick_start/quick_start.md).
+
+ThingsPanel uses Mosquitto. In the [official Compose deployment](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml), `broker-owner` publishes port 1883 and `mosquitto` shares its network. Devices connect to the host address and published port. Run these checks in the deployment directory:
+
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
+```
+
+:::caution Legacy installations only
+The older PM2 script below does not configure the current Mosquitto services.
+:::
 
 ## Table of Contents
 
@@ -124,7 +135,7 @@ The installation script automatically performs the following operations:
 6.  Installs Go environment (if needed)
 7.  Installs Redis database
 8.  Installs TimescaleDB database
-9.  Installs GMQTT message broker
+9.  Installs the legacy MQTT broker
 10. Installs ThingsPanel backend service
 11. Installs ThingsPanel frontend (including Nginx configuration)
 
@@ -152,7 +163,7 @@ The installation script supports the following command-line options:
 | :--- | :--- |
 | `-y, --yes` | Auto mode, assumes "yes" to all prompts |
 | `-a, --auto` | Fully auto mode, no prompts, installs all components |
-| `-c, --components` | Specify components to install (comma separated: redis,timescaledb,gmqtt,backend,frontend) |
+| `-c, --components` | Specify components to install (comma separated: redis,timescaledb,backend,frontend) |
 | `-s, --skip` | Specify components to skip (comma separated) |
 | `-v, --verbose` | Verbose mode, shows all output even in auto mode |
 | `-p, --prebuilt` | Use prebuilt binaries (Default option) |
@@ -180,16 +191,6 @@ Used for storing time-series data and system configuration, based on PostgreSQL,
 - Username: postgres
 - Password: postgresThingsPanel
 - Data Directory: `/home/pi/thingspanel/timescaledb/data`
-
-### GMQTT
-
-MQTT Message Broker for device communication, managed by PM2.
-
-- Port: 1883
-- Super User: root
-- Super User Password: root
-- Device Onboarding Service Password: plugin
-- Installation Directory: `/home/pi/thingspanel/thingspanel-gmqtt`
 
 ### Backend Service
 
@@ -240,16 +241,7 @@ pm2 logs backend
 
 ### 3. Devices Cannot Connect to MQTT Service
 
-```bash
-# Check GMQTT service status
-pm2 status gmqtt
-
-# Restart GMQTT service
-pm2 restart gmqtt
-
-# View GMQTT logs
-pm2 logs gmqtt
-```
+For Mosquitto, use the checks at the top of this page. For legacy deployments, find the process with `pm2 list` and run `pm2 logs <process-name>`.
 
 ### 4. Database Connection Issues
 

@@ -31,62 +31,33 @@ You can choose one of the following two upgrade methods:
 *   **Partial Container Upgrade** (Update specific services only)
 *   **Full System Upgrade** (Update all components)
 
-### Partial Container Upgrade Process
+### Upgrade a single service
 
-#### 1. Container and Volume Mapping
+Set the target image tag in the deployment directory. This example updates the backend. For MQTT, use the paired upgrade below.
 
 ```bash
-Frontend Service: thingspanel-vue:nginx
-MQTT Service: thingspanel-gmqtt:gmqtt
-Backend Service: thingspanel-go:go
+docker compose pull backend
+docker compose up -d backend
+docker compose ps backend
 ```
 
-#### 2. Upgrade Steps
+### MQTT service upgrade
 
-1.  Update Source Code
+ThingsPanel uses Mosquitto. In the [official Compose deployment](https://github.com/ThingsPanel/thingspanel-installer/blob/main/docker-compose.yml), `broker-owner` publishes port 1883 and `mosquitto` shares its network. Devices connect to the host address and published port. Run these checks in the deployment directory:
 
-    ```bash
-    cd thingspanel-docker
-    git pull
-    ```
+```bash
+docker compose ps broker-owner mosquitto
+docker compose logs --tail=100 broker-owner mosquitto
+```
 
-2.  Stop and Clean Target Containers
+Keep `mosquitto_data` during upgrades. Update both broker services together using the same release.
 
-    ```bash
-    # Stop container
-    docker stop <ContainerID>
-
-    # Remove container
-    docker rm <ContainerID>
-
-    # Remove image
-    docker rmi <ImageID>
-    ```
-
-3.  Clean Volumes
-
-    ```bash
-    # Prune unused volumes
-    docker volume prune
-
-    # List existing volumes
-    docker volume ls
-
-    # Remove specific volumes (if needed)
-    docker volume rm thingspanel-docker_nginx
-    docker volume rm thingspanel-docker_gmqtt
-    docker volume rm thingspanel-docker_go
-    ```
-
-4.  Redeploy Services
-
-    ```bash
-    docker-compose -f docker-compose.yml up
-    ```
-
-:::tip
-If the new version uses the same image tag, ensure you delete the local image and pull again to get the latest build.
-:::
+```bash
+# Update Compose and .env for the target release, preserving credentials
+docker compose pull broker-owner mosquitto
+docker compose up -d --force-recreate broker-owner mosquitto
+docker compose ps broker-owner mosquitto
+```
 
 ### Full System Upgrade Process
 

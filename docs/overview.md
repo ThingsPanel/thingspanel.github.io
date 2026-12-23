@@ -96,7 +96,7 @@ With the **reusability** of these components, development efficiency is signific
 
 ### MQTT Broker
 
-- **GMQTT**: High-performance message queue
+- **Mosquitto**: MQTT broker for device messaging
 - **VerneMQ**: High-performance distributed MQTT broker
 
 ### Cache
