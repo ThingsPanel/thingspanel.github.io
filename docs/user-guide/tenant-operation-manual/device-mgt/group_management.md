@@ -4,6 +4,8 @@ sidebar_position: 2
 
 # Group Management
 
+Use [calculated fields](./calculated-fields.md) to derive values from device readings and aggregate them across groups.
+
 ## 1. Description
 - Click Device Onboarding - Group Management to enter the page. Functions include creating, editing, searching, deleting groups, and adding devices to groups.
 

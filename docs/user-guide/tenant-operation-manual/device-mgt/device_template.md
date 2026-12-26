@@ -6,6 +6,8 @@ sidebar_position: 4
 
 A Thing Model defines reusable device fields and the Web/App chart pages that are generated from those fields. Device templates can reference a Thing Model so devices of the same type share the same data structure and visualization configuration.
 
+Use [calculated fields](./calculated-fields.md) to derive values from device readings and aggregate them across groups.
+
 ## 1. Description
 
 - Go to **Device Onboarding** > **Thing Model** to open the Thing Model management page.
