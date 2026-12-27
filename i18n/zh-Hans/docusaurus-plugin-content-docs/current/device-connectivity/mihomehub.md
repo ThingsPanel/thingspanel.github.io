@@ -10,18 +10,18 @@ sidebar_position: 15
 
 这些插件用于查看数据，不支持操作家电、缴费或查询天气预报。
 
-## 安装插件并绑定设备
+## 安装插件并绑定设备 {#install-and-bind-a-device}
 
 1. **超级管理员**打开下表中的资源详情，点击**查看平台可安装列表**。确认平台的[签名安装目录](https://github.com/ThingsPanel/thingspanel-installer/releases/tag/plugin-connectors-v1.0.2)包含该插件，安装匹配的版本，检查服务是否运行。
 2. **租户**打开**设备接入 → 三方接入**，选择对应插件，点击**新建接入**。给每个接入点填写唯一的 `source_id`，例如 `home-plug-01`。绑定后保持该编号不变。
 3. 按下表填写参数。局域网接入需确认运行插件的主机能访问设备。云端接入需使用对应地区已获授权的会话。请勿将凭据写入截图或日志。
 4. 保存后发现设备，先选择一台设备、一个户号、一路视频流或一个地点。如需设备模板，选择匹配的模板后确认绑定。打开**设备详情**，对照原应用或设备核对数值和单位，再等一次上报，检查更新时间是否前进。
 
-## 选择插件
+## 选择插件 {#choose-a-connector}
 
 点击名称打开资源详情，点击**参数说明**查看仓库中最新的填写格式和默认值。设备详情中能看到哪些字段，取决于设备型号、账号权限和上游服务返回的数据。
 
-### 小米与摄像头
+### 小米与摄像头 {#xiaomi-and-cameras}
 
 | 资源入口 | 接入点配置 | 可核对的数据 |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ sidebar_position: 15
 | <img src="/img/mihomehub/go2rtc.svg" width="40" height="40" alt="" /><br/>[米家摄像头局域网](https://r.thingspanel.cn/marketplace/plugins/device/go2rtc) · **开源免费** | 填写 go2rtc 的 HTTPS 根地址，在已登记的流中按名称选择<br/>`base_url`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-adapter-go2rtc/blob/main/service-connector/README.md) | 流是否活跃、发布端和观看端数量<br/>`active` `producer_count` `consumer_count` |
 | <img src="/img/mihomehub/mijia-camera-cloud.svg" width="40" height="40" alt="" /><br/>[米家摄像头云端](https://r.thingspanel.cn/marketplace/plugins/device/mijia-camera-cloud) · **开源免费** | 中国区。did 是摄像头编号，device_id 属于会话。默认统计最近 300 秒<br/>`did` `user_id` `c_user_id` `device_id` `user_agent` `service_token` `ssecurity` `lookback_seconds`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-mijia-camera-cloud/blob/main/README.md) | 事件数、告警数、时长和统计窗口<br/>`event_count` `alarm_count` `total_duration_seconds` `latest_duration_seconds` `window_seconds` |
 
-### 空调与温湿度传感器
+### 空调与温湿度传感器 {#air-conditioners-and-sensors}
 
 | 资源入口 | 接入点配置 | 可核对的数据 |
 | --- | --- | --- |
@@ -43,14 +43,14 @@ sidebar_position: 15
 | <img src="/img/mihomehub/haier-cloud.svg" width="40" height="40" alt="" /><br/>[海尔智家](https://r.thingspanel.cn/marketplace/plugins/device/haier-cloud) · **开源免费** | 应用与会话信息须匹配，只发现在线空调<br/>`access_token` `app_id` `app_key` `client_id`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-haier-cloud/blob/main/README.md) | 云端返回的温度、模式、风速和开关<br/>`indoorTemperature` `targetTemperature` `operationMode` `windSpeed` `onOffStatus` |
 | <img src="/img/mihomehub/tuya-cloud.svg" width="40" height="40" alt="" /><br/>[涂鸦云端](https://r.thingspanel.cn/marketplace/plugins/device/tuya-cloud) · **开源免费** | 关联智能生活账号，选择项目所在区域，确认家庭权限<br/>`client_id` `client_secret` `app_uid` `region`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-tuya-cloud/blob/main/README.md) | wsdcg 传感器温湿度原始值，不换算单位<br/>`va_temperature` `va_humidity` |
 
-### 扫地机器人
+### 扫地机器人 {#robot-vacuums}
 
 | 资源入口 | 接入点配置 | 可核对的数据 |
 | --- | --- | --- |
 | <img src="/img/mihomehub/roborock-lan.svg" width="40" height="40" alt="" /><br/>[石头局域网](https://r.thingspanel.cn/marketplace/plugins/device/roborock-lan) · **开源免费** | 一台扫地机，手动选择 1.0 或 L01<br/>`host` `port` `device_id` `local_key` `protocol_version`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-roborock-lan/blob/main/README.md) | 电量、状态、故障码、清扫时长和面积等<br/>`battery` `state` `error_code` `clean_time` `clean_area` `fan_power` `in_cleaning` |
 | <img src="/img/mihomehub/roborock-cloud.svg" width="40" height="40" alt="" /><br/>[石头云端](https://r.thingspanel.cn/marketplace/plugins/device/roborock-cloud) · **开源免费** | 使用指定家庭的服务器地址和授权会话<br/>`home_id` `a` `u` `s` `h`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-roborock-cloud/blob/main/README.md) | 云端最近的在线状态、电量、工作状态和故障码<br/>`online` `battery_percent` `state` `error_code` |
 
-### 电费与燃气费
+### 电费与燃气费 {#electricity-and-gas}
 
 | 资源入口 | 接入点配置 | 可核对的数据 |
 | --- | --- | --- |
@@ -58,14 +58,14 @@ sidebar_position: 15
 | <img src="/img/mihomehub/stategrid-power.svg" width="40" height="40" alt="" /><br/>[网上国网](https://r.thingspanel.cn/marketplace/plugins/device/stategrid-power) · **开源免费** | 使用 95598 网页会话，选择家庭户号<br/>`key_code` `token` `access_token` `access_deadline` `user_info`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-stategrid-power/blob/main/README.md) | 余额和历史欠费，不含日用电量<br/>`balance_yuan` `arrears_yuan` |
 | <img src="/img/mihomehub/guizhou-gas.svg" width="40" height="40" alt="" /><br/>[贵州燃气](https://r.thingspanel.cn/marketplace/plugins/device/guizhou-gas) · **开源免费** | 使用已绑定燃气户号的微信身份<br/>`token` `openid`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-guizhou-gas/blob/main/README.md) | 余额和当前应缴金额<br/>`value` `arrears` |
 
-### 实况天气
+### 实况天气 {#current-weather}
 
 | 资源入口 | 接入点配置 | 可核对的数据 |
 | --- | --- | --- |
 | <img src="/img/mihomehub/open-meteo.svg" width="40" height="40" alt="" /><br/>[Open-Meteo气象](https://r.thingspanel.cn/marketplace/plugins/device/open-meteo) · **开源免费** | 填写经纬度，按需设置时区<br/>`latitude` `longitude`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-open-meteo/blob/main/README.md) | 当前气温和相对湿度<br/>`temperature_2m` `relative_humidity_2m` |
 | <img src="/img/mihomehub/qweather.svg" width="40" height="40" alt="" /><br/>[和风天气](https://r.thingspanel.cn/marketplace/plugins/device/qweather) · **开源免费** | 使用自己的和风天气服务地址及密钥<br/>`api_host` `api_key` `latitude` `longitude`<br/>[参数说明](https://github.com/ThingsPanel/thingspanel-plugin-qweather/blob/main/README.md) | 当前气温（℃）<br/>`temperature_c` |
 
-## 查不到数据怎么办
+## 查不到数据怎么办 {#if-readings-are-missing}
 
 - **找不到安装入口**。请管理员核对目标平台的签名目录版本和安装权限。
 - **发现列表为空**。检查网络、账号地区、会话有效期和型号。使用 go2rtc 时先确认视频流已登记。
