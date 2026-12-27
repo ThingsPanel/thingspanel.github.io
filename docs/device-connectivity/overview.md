@@ -21,6 +21,8 @@ Device connectivity is one of the core functions of the IoT platform. ThingsPane
 | Add via ID | Pre-register devices in system product management, then access via device ID (corresponds to mobile scan code addition) | Requires pre-registration, standardized access process, adapted for mobile operations | Access for pre-registered devices, scenarios requiring quick binding via mobile scan |
 | Add via Third-party | Connect to third-party platforms/services, batch add devices at once, synchronize device telemetry data and support downlink control | Strong cross-platform integration capability, supports batch access and data interaction | Integrating devices from external platforms, such as migration/integration of third-party devices like China Mobile OneNet, China Telecom IoT Platform, video access platforms |
 
+For device selection, settings and example readings, see [Smart home, utilities and weather (MiHomeHub)](./mihomehub.md).
+
 ## Supported Protocols
 
 | Category | Name/Protocol | Applicable Device Types | Core Description (Features, Scenarios, Industry Characteristics) |
