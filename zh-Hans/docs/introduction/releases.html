@@ -16,8 +16,8 @@
 
 
 <script src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3936883179210897" async crossorigin="anonymous"></script><link rel="stylesheet" href="/zh-Hans/assets/css/styles.8910c9c8.css">
-<script src="/zh-Hans/assets/js/runtime~main.d4062902.js" defer="defer"></script>
-<script src="/zh-Hans/assets/js/main.93bb01b9.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/runtime~main.180c15aa.js" defer="defer"></script>
+<script src="/zh-Hans/assets/js/main.5fad29e3.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg style="display: none;"><defs>
@@ -27,6 +27,68 @@
 <blockquote>
 <p>当前社区版使用 Mosquitto。下文保留当时版本实际使用的 MQTT 服务名称。</p>
 </blockquote>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-v1410">ThingsPanel v1.4.10<a href="#thingspanel-v1410" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
+<p>发布日期：2026-12-27 · <a href="https://github.com/ThingsPanel/thingspanel-installer/releases/tag/v1.4.10" target="_blank" rel="noopener noreferrer" class="">安装包与校验文件</a> · <a href="https://www.thingspanel.cn/posts/197" target="_blank" rel="noopener noreferrer" class="">图文操作指南</a> · <a href="https://www.bilibili.com/video/BV1j22Ez2Ebp/" target="_blank" rel="noopener noreferrer" class="">视频讲解</a></p>
+<p>本次汇总自 v1.4.8 以来的社区版更新。设备接入后，可以直接把原始读数换算成业务指标，按车间汇总，按屏幕尺寸搭建看板。值班人员可以按接收人追查告警通知。遇到曲线停更，管理员可以从消息连接一直查到数据写入。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增计算字段">新增计算字段<a href="#新增计算字段" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<p>在 <strong>设备接入 → 物模型</strong> 中，点击物模型卡片上的 <strong>+ 计算字段</strong>。同一物模型的设备可以共用公式，每台设备用自己的读数计算。</p>
+<ul>
+<li class=""><strong>先试算，再发布。</strong> 支持两值之差、两值相除、比率、单位转换和自定义公式。可以手填样本，也可以选择一台设备试算。例如用整箱重量减去空箱重量得到净重。如果结果为负，可点击「交换顺序」检查两个输入是否选反。</li>
+<li class=""><strong>按设备应用。</strong> 保存草稿不会改变已发布的计算结果。发布前可以核对适用设备，在设备详情中可以对照计算结果、输入值和单位。</li>
+<li class=""><strong>按分组汇总。</strong> 支持求和、平均值、最小值、最大值和有效台数。勾选「包含全部子组」后，同一台设备即使属于多条产线，也只参与一次计算。平均值按有效设备等权计算。</li>
+<li class=""><strong>同时显示有效台数。</strong> 缺少字段、遥测超过 5 分钟未更新或计算失败的设备只计入总台数。例如三台秤的净重分别是 18、12 和 24 千克，合计 54 千克。第三台停报超过 5 分钟后，页面显示已知 30 千克、有效 2/3 台。此时应先排查第三台秤，再判断重量是否真的下降。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="看板布局与图表编辑">看板布局与图表编辑<a href="#看板布局与图表编辑" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<p>在 <strong>可视化 → 仪表盘列表 → 新建看板</strong> 中，既可以从空白画布开始，也可以选择「组件样式总览」，从 7 组、50 个示例组件中挑选合适的图表。</p>
+<ul>
+<li class="">手机巡检可选<strong>网格布局</strong>，组件随可用宽度重新排列。车间大屏可选<strong>固定布局</strong>，让设备、工位和图表保持相对位置。</li>
+<li class="">新建时可选择主题。进入编辑器后，选中柱状图等组件即可调整标题、位置和尺寸。示例图表使用样例数据，接入现场数据源后，可与设备详情中的最新值和采集时间对照。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="告警规则与通知中心">告警规则与通知中心<a href="#告警规则与通知中心" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>分别设置触发和恢复条件。</strong> 例如温度超过 30 ℃ 时触发，低于 28 ℃ 时恢复。从 31 ℃ 降至 29 ℃ 时仍保持告警，减少临界值附近反复通知。配置执行动作时，不能将只读遥测选作写入目标。</li>
+<li class=""><strong>多条规则共用通知方案。</strong> 在 <strong>通知中心</strong> 配置渠道、方案和接收人。换班时先检查哪些规则引用了同一方案，再统一调整接收人。保存规则时一并校验关联的通知配置，减少规则与通知方案状态不一致的情况。</li>
+<li class=""><strong>按接收人追查投递。</strong> 通知记录支持按通知或按接收人查看，按时间、送 达状态筛选，查看投递详情并复制排查摘要。告警和恢复可分别核对。遇到渠道不支持回执或送达结果未知时，可结合渠道记录和收件端继续排查。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="设备接入与调试">设备接入与调试<a href="#设备接入与调试" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">支持 Modbus 直连轮询，改进 MQTT 网关下子设备的注册、分组绑定与激活流程。</li>
+<li class="">设备模拟上报可选择遥测、属性或事件，便于分别检查数值入库、属性更新和事件处理。</li>
+<li class="">设备详情区分尚未注册、暂无读数和运行状态暂不可用等情况。诊断页增加接入统计，可结合实时调试日志定位上报中断的位置。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="组件式架构调整">组件式架构调整<a href="#组件式架构调整" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<p>前端将物模型、分组和计算字段整理成共享组件。后端进一步拆分设备管理、自动化和通知服务的职责。以温度告警为例，设备服务提供读数，自动化服务判断是否越限，通知服务按方案发送消息并记录结果。</p>
+<table><thead><tr><th>模块</th><th>主要变化</th><th>对使用和维护的影响</th></tr></thead><tbody><tr><td>前端设备组件</td><td>物模型编辑、分组管理和计算字段使用共享的设备组件包 <code>device-foundation</code></td><td>模型、设备和分组页面复用同一套字段定义与选择逻辑，二次开发时可直接复用编辑器和汇总组件。</td></tr><tr><td>社区版 API</td><td>社区版 HTTP 接口迁移至 Encore，独立的社区 API 随后端镜像交付</td><td>延续登录、告警等已有接口路径。自建反向代理时，需要同时核对设备管理和计算字段的新版接口转发。</td></tr><tr><td>设备与自动化</td><td>设备、物模型、分组和计算字段由设备管理服务处理，原生自动化服务负责规则执行</td><td>排查问题时可以分别确认设备是否有新读数、规则是否匹配、动作是否执行。</td></tr><tr><td>通知服务</td><td>通知核心统一管理方案与投递记录，具体发送交给相应渠道插件</td><td>系统管理员负责安装渠道插件，租户在通知中心配置发送方案。更换收件人时无需逐条重建规则。</td></tr></tbody></table>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="性能优化">性能优化<a href="#性能优化" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>直连遥测批量写入。</strong> 使用 <code>ingress_v1</code> 接入且历史与业务数据同存于 PostgreSQL 时，符合条件的直连数值可按批次写入，减少逐条提交的开销。</li>
+<li class=""><strong>历史与自动化分别处理。</strong> 同一批上报共用业务回执，历史写入与自动化各自记录处理进度。排查延迟时，可以区分历史尚未写完和规则尚未执行。</li>
+<li class=""><strong>独立告警按需计算。</strong> 例如设备同时上报温度、湿度和电量，告警规则只订阅温度时，自动化只维护所需字段的状态，其余字段仍可保存业务历史。新增订阅后，从下一次上报开始检查规则。</li>
+<li class=""><strong>减少设备选择器请求。</strong> 看板先加载设备摘要，选中具体设备后再读取对应物模型，避免打开列表就逐台请求模型。</li>
+</ul>
+<p><a class="" href="/zh-Hans/docs/introduction/test_report">性能测试报告</a>记录了 2026 年 12 月 23 日的同机短测。社区版实验构建与 2,500 台模拟设备运行在一台 16 GB 内存的 Apple M1 电脑上。每台每秒错峰发送一条消息，每条含四个数值  ，合计每秒约发送 10,000 个数据点。</p>
+<p>第二轮连续发送 120 秒，120 万个历史点逐一核对正确，未发现缺失或重复。两轮共执行 75 次本地告警动作，其中 74 次在 3 秒内完成。计时截至本地动作完成，不含短信、邮件等外部渠道的送达时间。长期容量还需结合现场上报频率、规则复杂度和存储配置评估。</p>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="系统健康与故障排查">系统健康与故障排查<a href="#系统健康与故障排查" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<p>系统管理员可在 <strong>系统管理 → 系统设置 → 系统健康</strong> 查看 MQTT 连接、接入队列、自动化投递、数据库、Redis 和磁盘状态。页面每 30 秒刷新，当前检查、近期失败和历史失败分开展示。</p>
+<p>当设备曲线停止更新时，建议依次检查以下三项。</p>
+<ol>
+<li class=""><strong>连接和检查时间。</strong> 确认检查结果是最新的。消息连接中断时，新数据没有进入平台，队列也可能为零。</li>
+<li class=""><strong>接入与自动化队列。</strong> 如果设备持续上报，查看是否有积压，再对照历史记录和规则执行时间。</li>
+<li class=""><strong>实际写入。</strong> 启用专用设备探测后，可以检查新上报是否写入实时表。探测正常时，再回到具体设备核对最后上报时间。</li>
+</ol>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="其他修复">其他修复<a href="#其他修复" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class="">修复部分安装环境因缺少计算字段接口转发而返回 404 的问题。</li>
+<li class="">改进 MQTT 订阅恢复，限制告警列表附加查询的等待时间，减少部分设备信息暂不可用时对列表加载的影响。</li>
+<li class="">修复部分指标选择器分组、窄屏表格显示、通知模板表单和子路径部署下主题资源加载问题。</li>
+<li class="">调整通知插件安装入口，便于管理员找到安装和配置操作。</li>
+</ul>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="升级与兼容性">升级与兼容性<a href="#升级与兼容性" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<ul>
+<li class=""><strong>升级前</strong>，在同一时间点备份安装目录、数据库、Redis 和持久卷。从 v1.4.8 直接升级时，建议先在副本上演练。社区版已移除旧固件传输接口和对应的 MQTT 下发处理，依赖这些接口的项目请先确认替代流程。</li>
+<li class=""><strong>升级时</strong>，按安装包清单配套更新。部分服务沿用已有版本，核对时以安装包及其镜像清单为准。使用自建反向代理时，请确认 <code>/api/v2/calculated-fields</code> 及其子路径转发至 <code>encore-api:14000</code>。Linux 服务无法读取私钥时，请检查运行账号、文件属主和挂载权限，保留私钥访问限制。</li>
+<li class=""><strong>升级后</strong>，选择一台读数熟悉的设备，依次核对原始值、计算结果、历史和看板，再确认告警触发、恢复及两次通知的送达情况，最后检查系统健康。</li>
+</ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-v148">ThingsPanel v1.4.8<a href="#thingspanel-v148" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-12-20 · <a href="https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.8" target="_blank" rel="noopener noreferrer" class="">前端</a> · <a href="https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.8" target="_blank" rel="noopener noreferrer" class="">后端</a></p>
 <p>资源中心支持安装通用通知插件、验证签名、授权租户和配置渠道。升级时请同步更新前端、后端、通知核心和安装器。</p>
@@ -65,7 +127,7 @@
 <p>更新默认邮箱和 App 通知插件的配置与健康检查。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-v140">ThingsPanel v1.4.0<a href="#thingspanel-v140" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-11-19 · <a href="https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer" class="">前端</a> · <a href="https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer" class="">后端</a> · <a href="https://github.com/ThingsPanel/thingspanel-frontend-community/compare/v1.3.0...v1.4.0" target="_blank" rel="noopener noreferrer" class="">前端变更</a> · <a href="https://github.com/ThingsPanel/thingspanel-backend-community/compare/v1.3.0...v1.4.0" target="_blank" rel="noopener noreferrer" class="">后端变更</a></p>
-<p>新增设备读数紧凑视图和数据转发管理页面，支持查看插件安装记录。</p>
+<p>新增设备读数紧凑视 图和数据转发管理页面，支持查看插件安装记录。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingsvis-v1024">ThingsVis v1.0.24<a href="#thingsvis-v1024" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-11-19 · <a href="https://github.com/ThingsPanel/thingsvis/releases/tag/v1.0.24" target="_blank" rel="noopener noreferrer" class="">ThingsVis</a></p>
 <p>修复安全漏洞。</p>
@@ -74,8 +136,8 @@
 <p>新增原生物模型和 Encore 自动化服务，支持场景动作、定时执行、告警处理和通知联动。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-v12121">ThingsPanel v1.2.12.1<a href="#thingspanel-v12121" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：前端 2026-10-13、后端 2026-10-14 · <a href="https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.2.12.1" target="_blank" rel="noopener noreferrer" class="">前端</a> · <a href="https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.2.12.1" target="_blank" rel="noopener noreferrer" class="">后端</a></p>
-<p>修复资源中心注册页面跳转异常和模板安装报错 。</p>
-<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-v1212">ThingsPanel v1.2.12<a href="#thingspanel-v1212" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
+<p>修复资源中心注册页面跳转异常和模板安装报错。</p>
+<h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-v1212">ThingsPanel v1.2.12<a href="#thingspanel-v1212" class="hash-link" aria-label="标题的直  接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-09-24 · <a href="https://github.com/ThingsPanel/thingspanel-frontend-community/releases/tag/v1.2.12" target="_blank" rel="noopener noreferrer" class="">前端</a> · <a href="https://github.com/ThingsPanel/thingspanel-backend-community/releases/tag/v1.2.12" target="_blank" rel="noopener noreferrer" class="">后端</a></p>
 <p>设备管理页可查看各分组的设备数量和未分组设备。优化设备卡片、筛选栏及窄屏布局。</p>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingsvis-v1023">ThingsVis v1.0.23<a href="#thingsvis-v1023" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
@@ -125,7 +187,7 @@
 <li class="">动作配置支持选择设备模板、服务和属性。</li>
 <li class="">增强嵌套字段、数组字段和表达式解析。</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化与修复-2">优化与修复<a href="#优化与修复-2" class="hash-link" aria-label="标题的直接链 接" title="标题的直接链接" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化与修复-2">优化与修复<a href="#优化与修复-2" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">修复模板迁移后的数据源解析、设备引用替换和趋势图绑定问题。</li>
 <li class="">增加编辑器修改状态跟踪，降低未保存内容丢失风险。</li>
@@ -149,7 +211,7 @@
 <li class="">超级管理员 Dashboard 配置升级为 v2。</li>
 <li class="">新增超级管理员首页快捷入口。</li>
 <li class="">优化设备库模型筛选与选择流程。</li>
-<li class="">增强网页组件的嵌入和展示组合能力。</li>
+<li class="">增  强网页组件的嵌入和展示组合能力。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化与修复-4">优化与修复<a href="#优化与修复-4" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
@@ -170,7 +232,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化与修复-5">优化与修复<a href="#优化与修复-5" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">修复模板封面丢失、缓存旧配置和会话过期问题。</li>
-<li class="">统一资源中心文案并优化浏览、筛选和国  际化体验。</li>
+<li class="">统一资源中心文案并优化浏览、筛选和国际化体验。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-ver1281-更新日志">ThingsPanel-Ver1.2.8.1 更新日志<a href="#thingspanel-ver1281-更新日志" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-08-05</p>
@@ -291,7 +353,7 @@
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-ver123-更新日志">ThingsPanel-Ver1.2.3 更新日志<a href="#thingspanel-ver123-更新日志" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-06-18</p>
-<p>我们正式发布 ThingsPanel v1.2.3。本次版本围绕 设备分组视图、协议插件管理和可视化嵌入式保存体验继续打磨，让日常配置、联调和交付流程更顺手。</p>
+<p>我们正式发布 ThingsPanel v1.2.3。本次版本围绕设备分组视图、协议插件管理和可视化嵌入式保存体验继续打磨，让日常配置、联调和交付流程更顺手。</p>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-2">新增功能<a href="#新增功能-2" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">
@@ -355,13 +417,13 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-4">新增功能<a href="#新增功能-4" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">
-<p>设备详情 App 页面改为更轻量的无基础布局容器，并根据画布配置自动 计算 ThingsVis 高度。</p>
+<p>设备详情 App 页面改为更轻量的无基础布局容器，并根据画布配置自动计算 ThingsVis 高度。</p>
 </li>
 <li class="">
 <p>优化设备详情 App 页面加载速度，减少页面进入等待。</p>
 </li>
 <li class="">
-<p>ThingsVis 集成本地图标选择器，补充更多工业、能源和网络场景 SVG 图标资源。</p>
+<p>ThingsVis 集成本 地图标选择器，补充更多工业、能源和网络场景 SVG 图标资源。</p>
 </li>
 <li class="">
 <p>数据转换编辑器新增 onBeforePreviewRun 回调，预览前数据处理更灵活。</p>
@@ -427,7 +489,7 @@
 <p>ThingsVis 补齐卡片、容器、图标、列表、徽章、富文本等基础组件。</p>
 </li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化和修复-6">优化和修复<a href="#优化和修复-6" class="hash-link" aria-label="标题的  直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化和修复-6">优化和修复<a href="#优化和修复-6" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">
 <p>Redis Pub/Sub 监听新增指数退避重连，并优化异常日志处理。</p>
@@ -496,10 +558,10 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-ver11141-更新日志">ThingsPanel-Ver1.1.14.1 更新日志<a href="#thingspanel-ver11141-更新日志" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-04-20</p>
 <p>我们正式发布 ThingsPanel v1.1.14.1。本次版本主要围绕市场认证、超管注册和邮箱校验继续打磨，让登录与初始化链路更清晰。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-9">  新增功能<a href="#新增功能-9" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-9">新增功能<a href="#新增功能-9" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">
-<p>新增用户邮箱不存在错误码，邮箱校验与验证码流程反馈更明确。</p>
+<p>新  增用户邮箱不存在错误码，邮箱校验与验证码流程反馈更明确。</p>
 </li>
 <li class="">
 <p>前端集成市场认证处理与账号服务代理，超管注册流程更连贯。</p>
@@ -555,10 +617,10 @@
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-ver11136-更新日志">ThingsPanel-Ver1.1.13.6 更新日志<a href="#thingspanel-ver11136-更新日志" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <p>发布日期：2026-03-27</p>
 <p>我们正式发布 ThingsPanel v1.1.13.6。本次版本继续补强设备模板和可视化接入准备工作，让模板与默认配置更适合真实项目落地。</p>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-12">新增功能<a href="#新 增功能-12" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-12">新增功能<a href="#新增功能-12" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">
-<p>设备模板新增类型字段，并补充品牌与型号信息，模板表达更完整。</p>
+<p>设备模板新增类型字 段，并补充品牌与型号信息，模板表达更完整。</p>
 </li>
 <li class="">
 <p>默认设备可自动绑定到根分组，减少初始化后的手工整理工作。</p>
@@ -614,7 +676,7 @@
 <li class=""><strong>WebSocket 订阅</strong>：实时设备在线状态订阅，支持批量订阅。</li>
 <li class=""><strong>告警历史删除</strong>：新增按 ID 删除告警历史接口。</li>
 <li class=""><strong>通知组添加 APP 和微信通知选项</strong>：前端新增通知组配置选项。</li>
-<li class=""><strong>图表默认  显示优化</strong>：图表默认显示在设备详情 Tab 的第一个位置。</li>
+<li class=""><strong>图表默认显示优化</strong>：图表默认显示在设备详情 Tab 的第一个位置。</li>
 <li class=""><strong>主题映射功能优化</strong>：前端主题映射功能进一步优化。</li>
 </ul>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化和修复-14">优化和修复<a href="#优化和修复-14" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
@@ -652,8 +714,8 @@
 <ul>
 <li class=""><strong>Modbus</strong>：优化字节/字交换逻辑；新增认证失败限流机制；优化异常响应流程（支持排空和重试）。</li>
 <li class=""><strong>GMQTT</strong>：全面重构主题映射逻辑；启用 Retained Message；优化消息发布（QoS 1 和异步超时）；提高并发队列和 Inflight 消息限制；日志结构化。</li>
-<li class=""><strong>后端能力</strong>：租户级字段校验更严格；全面增强日志配置  与缓存机制；增强设备删除流程健壮性；优化设备组检索与分页查询。</li>
-<li class=""><strong>前端体验</strong>：补齐“新建”、“设备模板”等流程的多语言文案。</li>
+<li class=""><strong>后端能力</strong>：租户级字段校验更严格；全面增强日志配置与缓存机制；增强设备删除流程健壮性；优化设备组检索与分页查询。</li>
+<li class=""><strong>前端体验</strong>：补齐“新建”、“设备模 板”等流程的多语言文案。</li>
 </ul>
 <p><strong>修复</strong></p>
 <ul>
@@ -677,7 +739,7 @@
 </li>
 <li class=""><strong>用户系统增强</strong>：<!-- -->
 <ul>
-<li class="">手机号支  持国际区号格式查询。</li>
+<li class="">手机号支持国际区号格式查询。</li>
 <li class="">用户信息新增地址管理（增删改查接口）。</li>
 <li class="">个人资料支持头像与地址完善。</li>
 </ul>
@@ -710,7 +772,7 @@
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-17">新增功能<a href="#新增功能-17" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <p><strong>设备管理</strong></p>
 <ul>
-<li class="">新增根据服务标识符获取设备列表接口</li>
+<li class="">新增根据服务标识符获取 设备列表接口</li>
 <li class="">设备表新增&quot;上次离线时间&quot;字段监控状态</li>
 <li class="">设备选择器新增搜索功能</li>
 <li class="">设备详情页新增删除功能</li>
@@ -757,7 +819,7 @@
 <p><strong>设备问题修复</strong></p>
 <ul>
 <li class="">修复网关遥测脚本不生效问题</li>
-<li class="">修复设备类型变更时的表单验证</li>
+<li class="">  修复设备类型变更时的表单验证</li>
 <li class="">修复设备类型为3时的表单显示异常</li>
 <li class="">修复设备分析操作列标题显示问题</li>
 </ul>
@@ -796,7 +858,7 @@
 <li class="">移除内置卡片组件及相关资源文件</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-ver118更新日志">ThingsPanel-Ver1.1.8更新日志<a href="#thingspanel-ver118更新日志" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-18">新增功能<a href="#新增功能-18" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-18">新增功能<a href="#新增功能-18" class="hash-link" aria-label="标题的直接链接" title="标题的直接 链接" translate="no">​</a></h3>
 <p><strong>设备管理</strong></p>
 <ul>
 <li class="">新增一型一密认证功能，提升设备接入安全性和便捷性</li>
@@ -831,10 +893,10 @@
 <li class="">新增移动端适配布局与内容区域滚动条样式</li>
 <li class="">修复设备分析操作列标题国际化键名错误</li>
 </ul>
-<p><strong> 设备管理问题修复</strong></p>
+<p><strong>设备管理问题修复</strong></p>
 <ul>
 <li class="">修复网关下添加子设备时出现未激活设备的问题</li>
-<li class="">修复未绑定子设备列表查询接口显示未激活设备的缺陷</li>
+<li class="">修复未绑定子设备列表查询  接口显示未激活设备的缺陷</li>
 <li class="">解决网关命令接收异常的配置问题</li>
 </ul>
 <p><strong>可视化看板</strong></p>
@@ -940,10 +1002,10 @@
 <li class="">通知组列表查询接口数据不对问题处理</li>
 <li class="">邮箱测试接口未校验邮箱格式缺陷处理</li>
 </ul>
-<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="登录与账户">登录与账户<a href="#登录与账户" class="hash-link" aria-label="标题的直  接链接" title="标题的直接链接" translate="no">​</a></h4>
+<h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="登录与账户">登录与账户<a href="#登录与账户" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h4>
 <ul>
 <li class="">修复「记住我」功能状态保留异常</li>
-<li class="">注册成功后自动跳转至登录页（移除token自动登录）</li>
+<li class="">注册成功后自动跳 转至登录页（移除token自动登录）</li>
 <li class="">密码校验提示冗余问题修复（6位纯数字校验逻辑优化）</li>
 <li class="">多语言切换时密码提示信息同步更新</li>
 <li class="">输入邮箱格式错误提示优化</li>
@@ -970,10 +1032,10 @@
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="数据展示">数据展示<a href="#数据展示" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h4>
 <ul>
-<li class="">遥测属性过长文  本自动截断（...显示）</li>
+<li class="">遥测属性过长文本自动截断（...显示）</li>
 <li class="">bool类型日志空值展示问题修复</li>
 <li class="">修复柱状图带&quot;-&quot;字段勾选异常</li>
-<li class="">表格数据渲染逻辑优化（空值处理增强）</li>
+<li class=""> 表格数据渲染逻辑优化（空值处理增强）</li>
 </ul>
 <h4 class="anchor anchorTargetStickyNavbar_Vzrq" id="国际化">国际化<a href="#国际化" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h4>
 <ul>
@@ -1041,9 +1103,9 @@
 <li class="">修复数据清理功能失效问题</li>
 <li class="">优化设备属性与遥测查询接口，增加数据读写标志</li>
 <li class="">优化设备删除操作的异常处理与提示</li>
-<li class="">修复设 备上线时预期消息偶发性丢失问题</li>
+<li class="">修复设备上线时预期消息偶发性丢失问题</li>
 <li class="">系统功能：修复插件列表空状态下的界面异常</li>
-<li class="">修复超级管理员无法查看系统日志的问题</li>
+<li class="">修复超级管理员无法查看 系统日志的问题</li>
 <li class="">修复服务插件表单获取接口的异常返回问题</li>
 <li class="">登录注册修复忘记密码功能</li>
 </ul>
@@ -1070,7 +1132,7 @@
 <li class="">优化设备模型删除逻辑，增加设备模板关联校验</li>
 <li class="">修复邮件发送相关安全漏洞</li>
 <li class="">修复文件操作相关安全漏洞</li>
-<li class="">扩展支持的安全文件上传类型</li>
+<li class="">扩  展支持的安全文件上传类型</li>
 <li class="">遥测数据统计数值超过四位导致报错问题修复</li>
 <li class="">注销租户异常修复</li>
 <li class="">删除场景联动异常修复</li>
@@ -1095,7 +1157,7 @@
 <li class="">增加服务健康检查接口</li>
 <li class="">数据清理不彻底问题修复</li>
 <li class="">规范项目目录结构</li>
-<li class="">MQTT协议设备无法接收平台下发控制问 题修复</li>
+<li class="">MQTT协议设备无法接收平台下发控制问题修复</li>
 <li class="">修复日志记录的IP不是代理最前端的IP问题</li>
 <li class="">修复控制指令历史记录没有用户的问题</li>
 <li class="">删除操作异常返回日志修改</li>
@@ -1209,7 +1271,7 @@
 <li class="">修改租户首页，增加设备在线/离线率，告警列表，告警统计</li>
 <li class="">增加可视化分享功能，可分享可视化大屏链接到其它系统</li>
 </ul>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化和修复-25">优化和修复<a href="#优化和修复-25" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="优化和修复-25">优  化和修复<a href="#优化和修复-25" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
 <li class="">修复了进入设备地图后，导致其他列表UI显示变动的问题</li>
 <li class="">修复设备详情-设备历史数据排序问题</li>
@@ -1253,9 +1315,9 @@
 <li class="">数据库表增加说明，部分表字段增加注释</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-ver050">ThingsPanel-Ver0.5.0<a href="#thingspanel-ver050" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
-<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-27">新增功能<a href="#新增功 能-27" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
+<h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-27">新增功能<a href="#新增功能-27" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
 <ul>
-<li class="">新增多租户功能，新增系统管理员特有权限。</li>
+<li class="">新增多租户功能，新增系统 管理员特有权限。</li>
 <li class="">新增租户管理功能。</li>
 <li class="">新增平台数据转发功能，支持MQTT转发和HTTP转发给第三方应用。</li>
 <li class="">新增设备插件中定义事件和命令的功能。</li>
@@ -1302,7 +1364,7 @@
 <li class="">优化Docker部署流程并在后端增加数据库初始化功能。</li>
 <li class="">优化自动化日志和日志详情。</li>
 <li class="">优化告警信息检索功能。</li>
-<li class="">优化GB28181组件， 将直播、控制、回放集成到一个设备插件里。</li>
+<li class="">优化GB28181组件，将直播、控制、回放集成到一个设备插件里。</li>
 </ul>
 <h2 class="anchor anchorTargetStickyNavbar_Vzrq" id="thingspanel-ver047">ThingsPanel-Ver0.4.7<a href="#thingspanel-ver047" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h2>
 <h3 class="anchor anchorTargetStickyNavbar_Vzrq" id="新增功能-29">新增功能<a href="#新增功能-29" class="hash-link" aria-label="标题的直接链接" title="标题的直接链接" translate="no">​</a></h3>
@@ -1348,7 +1410,7 @@
 <li class="">新增设备脚本支持处理透传协议的消息，支持mqtt协议接入发送字符串，二进制等类型的消息</li>
 <li class="">新增上下行脚本函数msg参数类型由string变为[]byte（上个版本使用脚本的用户需要注意）</li>
 <li class="">新增mqtt客户端启动重连、掉线重连，配置文件增加QoS配置</li>
-<li class="">数据管理 列表增加设备名称、数据标签模糊匹配，增加属性别名（设备字段的映射，在设备插件物模型中可定义）。</li>
+<li class="">数据管理列表增加设备名称、数据标签模糊匹配，增加属性别名（设备字段的映射，在设备插件物模型中可定义）。</li>
 <li class="">设备脚本表新增device_type字段。</li>
 <li class="">设备插件生成器物模型中新增属性单位的录入，单位同时可显示在图表单元中。</li>
 <li class="">新增定时控制增加异常校验。</li>
@@ -1370,9 +1432,9 @@
 <li class="">Modbus设备接入服务修复了部分BUG，优化了性能。</li>
 <li class="">修复新增设备列表排序的Bug，方便查找。</li>
 <li class="">系统操作日志查询改进显示速度。</li>
-<li class="">网关类型的设备修改为直连设备类型需要删除子设备，避免  误操作。</li>
+<li class="">网关类型的设备修改为直连设备类型需要删除子设备，避免误操作。</li>
 <li class="">更新设备接入服务相关模块的逻辑和接口，提高了兼容性。</li>
-<li class="">设备列表显示设备插件中图表单元标签，方便大家知道这个设备都有哪些图表可看。</li>
+<li class="">设备列表显示设备插件中图表单元标 签，方便大家知道这个设备都有哪些图表可看。</li>
 <li class="">优化设备管理在线离线状态(通过mqtt主题device/status接收设备在线离线状态，保存在内存中)</li>
 <li class="">样式规范化。</li>
 </ul>
@@ -1420,9 +1482,9 @@
 <li class="">增加了设备属性功能，可以填入设备位置，以便在业务可视化中给设备定位</li>
 <li class="">优化了tcp协议，增加了设备重置api接口</li>
 <li class="">增加了外部扩展接口：根据设备id查询设备历史数据</li>
-<li class="">增加了外部扩展接口：提供输入设 备数据和图片的接口</li>
+<li class="">增加了外部扩展接口：提供输入设备数据和图片的接口</li>
 <li class="">数据管理中增加了图片预览功能，修复了时间不显示缺陷</li>
-<li class="">增加了外部扩展接口：根据业务id查询业务下所有设备和设备当前值</li>
+<li class="">增加了外部扩展接口：根据 业务id查询业务下所有设备和设备当前值</li>
 <li class="">增加了外部扩展接口：根据设备id查询设备当前值</li>
 <li class="">增加了数据导出到excel功能</li>
 <li class="">后台增加了日志模块，可在app.conf配置文件中配置拆分行数，8个日志级别，日志保存时间；sql日志记录在info级别</li>
@@ -1441,6 +1503,6 @@
 <li class="">优化了docker版本，支持在docker版本上更新前后端代码、前端代码和nginx配置</li>
 <li class="">优化了数据管理的检索功能，修复了部分bug，增强了用户体验；</li>
 <li class="">优化了业务中的编辑业务，降低了显示延迟；修改了部分名称</li>
-</ul></div><div class="container_j0NC" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3936883179210897" data-ad-slot="9166877410" data-ad-format="auto" data-full-width-responsive="true"></ins></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/ThingsPanel/thingspanel.github.io/tree/source/docs/introduction/releases.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>编辑此页</a></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->由 <b>zjhong</b> <!-- -->于 <b><time datetime="2026-12-27T11:54:59.000Z" itemprop="dateModified">2026年12月27日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文档分页导航"><a class="pagination-nav__link pagination-nav__link--prev" href="/zh-Hans/docs/introduction/code_repository"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">代码库地址</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/zh-Hans/docs/introduction/third_class_insurance"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">三级等保</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#thingspanel-v148" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.8</a></li><li><a href="#thingspanel-v147" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.7</a></li><li><a href="#thingspanel-v146" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.6</a></li><li><a href="#thingspanel-v145" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.5</a></li><li><a href="#thingspanel-v144" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.4</a></li><li><a href="#thingspanel-v143" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.3</a></li><li><a href="#thingspanel-前端-v142" class="table-of-contents__link toc-highlight">ThingsPanel 前端 v1.4.2</a></li><li><a href="#thingspanel-前端-v1411" class="table-of-contents__link toc-highlight">ThingsPanel 前端 v1.4.1.1</a></li><li><a href="#thingsvis-v10251" class="table-of-contents__link toc-highlight">ThingsVis v1.0.25.1</a></li><li><a href="#thingspanel-v141" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.1</a></li><li><a href="#thingsvis-v1025" class="table-of-contents__link toc-highlight">ThingsVis v1.0.25</a></li><li><a href="#thingspanel-v1401" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.0.1</a></li><li><a href="#thingspanel-v140" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.0</a></li><li><a href="#thingsvis-v1024" class="table-of-contents__link toc-highlight">ThingsVis v1.0.24</a></li><li><a href="#thingspanel-v130" class="table-of-contents__link toc-highlight">ThingsPanel v1.3.0</a></li><li><a href="#thingspanel-v12121" class="table-of-contents__link toc-highlight">ThingsPanel v1.2.12.1</a></li><li><a href="#thingspanel-v1212" class="table-of-contents__link toc-highlight">ThingsPanel v1.2.12</a></li><li><a href="#thingsvis-v1023" class="table-of-contents__link toc-highlight">ThingsVis v1.0.23</a></li><li><a href="#thingspanel-v1211" class="table-of-contents__link toc-highlight">ThingsPanel v1.2.11</a></li><li><a href="#thingsvis-v1022" class="table-of-contents__link toc-highlight">ThingsVis v1.0.22</a></li><li><a href="#thingsvis-ver1021-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.21 更新日志</a><ul><li><a href="#功能更新" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1020-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.20 更新日志</a><ul><li><a href="#功能更新-1" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-1" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1019-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.19 更新日志</a><ul><li><a href="#功能更新-2" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-2" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1018-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.18 更新日志</a><ul><li><a href="#功能更新-3" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-3" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver1210-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.10 更新日志</a><ul><li><a href="#功能更新-4" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-4" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver129-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.9 更新日志</a><ul><li><a href="#功能更新-5" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-5" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver1281-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.8.1 更新日志</a><ul><li><a href="#功能更新-6" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-6" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver128-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.8 更新日志</a><ul><li><a href="#功能更新-7" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-7" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver127-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.7 更新日志</a><ul><li><a href="#功能更新-8" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-8" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1017-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.17 更新日志</a><ul><li><a href="#功能更新-9" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#修复与优化" class="table-of-contents__link toc-highlight">修复与优化</a></li></ul></li><li><a href="#thingspanel-ver126-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.6 更新日志</a><ul><li><a href="#功能更新-10" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#体验优化与修复" class="table-of-contents__link toc-highlight">体验优化与修复</a></li></ul></li><li><a href="#thingsvis-ver10161-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.16.1 更新日志</a><ul><li><a href="#修复内容" class="table-of-contents__link toc-highlight">修复内容</a></li><li><a href="#影响价值" class="table-of-contents__link toc-highlight">影响价值</a></li></ul></li><li><a href="#thingspanel-ver125-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.5 更新日志</a><ul><li><a href="#新增功能" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver124-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.4 更新日志</a><ul><li><a href="#新增功能-1" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-1" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver123-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.3 更新日志</a><ul><li><a href="#新增功能-2" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-2" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver122-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.2 更新日志</a><ul><li><a href="#新增功能-3" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-3" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver121-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.1 更新日志</a><ul><li><a href="#新增功能-4" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-4" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver120-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.0 更新日志</a><ul><li><a href="#新增功能-5" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-5" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1115-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.15 更新日志</a><ul><li><a href="#新增功能-6" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-6" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11143-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14.3 更新日志</a><ul><li><a href="#新增功能-7" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-7" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11142-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14.2 更新日志</a><ul><li><a href="#新增功能-8" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-8" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11141-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14.1 更新日志</a><ul><li><a href="#新增功能-9" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-9" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1114-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14 更新日志</a><ul><li><a href="#新增功能-10" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-10" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11137-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.13.7 更新日志</a><ul><li><a href="#新增功能-11" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-11" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11136-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.13.6 更新日志</a><ul><li><a href="#新增功能-12" class="table-of-contents__link toc-highlight">新增 功能</a></li><li><a href="#优化和修复-12" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11135-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.13.5 更新日志</a><ul><li><a href="#新增功能-13" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-13" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1112-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.12 更新日志</a><ul><li><a href="#新增功能-14" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-14" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1111-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.11 更新日志</a><ul><li><a href="#新增功能-15" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-15" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1110-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.10 更新日志</a><ul><li><a href="#新增功能-16" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-16" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver119更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.9更新日志</a><ul><li><a href="#新增功能-17" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-17" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver118更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.8更新日志</a><ul><li><a href="#新增功能-18" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-18" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver117更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.7更新日志</a><ul><li><a href="#新增功能-19" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-19" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver116更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.6更新日志</a><ul><li><a href="#新增功能-20" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-20" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver115更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.5更新日志</a><ul><li><a href="#新增功能-21" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-21" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver114更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.4更新日志</a><ul><li><a href="#新增功能-22" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-22" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver113更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.3更新日志</a><ul><li><a href="#优化和修复-23" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver112更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.2更新日志</a><ul><li><a href="#新增功能-23" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-24" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel100更新日志" class="table-of-contents__link toc-highlight">ThingsPanel1.0.0更新日志</a><ul><li><a href="#整体更新" class="table-of-contents__link toc-highlight">整体更新</a></li><li><a href="#设备接入" class="table-of-contents__link toc-highlight">设备接入</a></li><li><a href="#产品管理" class="table-of-contents__link toc-highlight">产品管理</a></li><li><a href="#看板" class="table-of-contents__link toc-highlight">看板</a></li><li><a href="#技术栈" class="table-of-contents__link toc-highlight">技术栈</a></li><li><a href="#自动化与场景联动" class="table-of-contents__link toc-highlight">自动化与场景联动</a></li><li><a href="#用户前端" class="table-of-contents__link toc-highlight">用户前端</a></li></ul></li><li><a href="#thingspanel-ver054更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.4更新日志</a><ul><li><a href="#新增功能-24" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-25" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver053" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.3</a><ul><li><a href="#新增功能-25" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-26" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver052" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.2</a><ul><li><a href="#新增功能-26" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-27" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver050" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.0</a><ul><li><a href="#新增功能-27" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-28" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver048" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.8</a><ul><li><a href="#新增功能-28" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-29" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver047" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.7</a><ul><li><a href="#新增功能-29" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-30" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver046" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.6</a><ul><li><a href="#新增功能-30" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-31" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver045" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.5</a><ul><li><a href="#新增功能-31" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-32" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver040" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.0</a></li><li><a href="#thingspanel-ver030" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.3.0</a><ul><li><a href="#新增功能-32" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-33" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver020" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.2.0</a><ul><li><a href="#本次新增功能" class="table-of-contents__link toc-highlight">本次  新增功能</a></li><li><a href="#本次优化和修复的缺陷" class="table-of-contents__link toc-highlight">本次优化和修复的缺陷</a></li></ul></li></ul></div></div></div></div></main></div></div></div></div>
+</ul></div><div class="container_j0NC" aria-label="Advertisement"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-3936883179210897" data-ad-slot="9166877410" data-ad-format="auto" data-full-width-responsive="true"></ins></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col noPrint_WFHX"><a href="https://github.com/ThingsPanel/thingspanel.github.io/tree/source/docs/introduction/releases.md" target="_blank" rel="noopener noreferrer" class="theme-edit-this-page"><svg fill="currentColor" height="20" width="20" viewBox="0 0 40 40" class="iconEdit_Z9Sw" aria-hidden="true"><g><path d="m34.5 11.7l-3 3.1-6.3-6.3 3.1-3q0.5-0.5 1.2-0.5t1.1 0.5l3.9 3.9q0.5 0.4 0.5 1.1t-0.5 1.2z m-29.5 17.1l18.4-18.5 6.3 6.3-18.4 18.4h-6.3v-6.2z"></path></g></svg>编辑此页</a></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->由 <b>zjhong</b> <!-- -->于 <b><time datetime="2026-12-27T12:46:17.000Z" itemprop="dateModified">2026年12月27日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="docusaurus-mt-lg pagination-nav" aria-label="文档分页导航"><a class="pagination-nav__link pagination-nav__link--prev" href="/zh-Hans/docs/introduction/code_repository"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">代码库地址</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/zh-Hans/docs/introduction/third_class_insurance"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">三级等保</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#thingspanel-v1410" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.10</a><ul><li><a href="#新增计算字段" class="table-of-contents__link toc-highlight">新增计算字段</a></li><li><a href="#看板布局与图表编辑" class="table-of-contents__link toc-highlight">看板布局与图表编辑</a></li><li><a href="#告警规则与通知中心" class="table-of-contents__link toc-highlight">告警规则与通知中心</a></li><li><a href="#设备接入与调试" class="table-of-contents__link toc-highlight">设备接入与调  试</a></li><li><a href="#组件式架构调整" class="table-of-contents__link toc-highlight">组件式架构调整</a></li><li><a href="#性能优化" class="table-of-contents__link toc-highlight">性能优化</a></li><li><a href="#系统健康与故障排查" class="table-of-contents__link toc-highlight">系统健康与故障排查</a></li><li><a href="#其他修复" class="table-of-contents__link toc-highlight">其他修复</a></li><li><a href="#升级与兼容性" class="table-of-contents__link toc-highlight">升级与兼容性</a></li></ul></li><li><a href="#thingspanel-v148" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.8</a></li><li><a href="#thingspanel-v147" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.7</a></li><li><a href="#thingspanel-v146" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.6</a></li><li><a href="#thingspanel-v145" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.5</a></li><li><a href="#thingspanel-v144" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.4</a></li><li><a href="#thingspanel-v143" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.3</a></li><li><a href="#thingspanel-前端-v142" class="table-of-contents__link toc-highlight">ThingsPanel 前端 v1.4.2</a></li><li><a href="#thingspanel-前端-v1411" class="table-of-contents__link toc-highlight">ThingsPanel 前端 v1.4.1.1</a></li><li><a href="#thingsvis-v10251" class="table-of-contents__link toc-highlight">ThingsVis v1.0.25.1</a></li><li><a href="#thingspanel-v141" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.1</a></li><li><a href="#thingsvis-v1025" class="table-of-contents__link toc-highlight">ThingsVis v1.0.25</a></li><li><a href="#thingspanel-v1401" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.0.1</a></li><li><a href="#thingspanel-v140" class="table-of-contents__link toc-highlight">ThingsPanel v1.4.0</a></li><li><a href="#thingsvis-v1024" class="table-of-contents__link toc-highlight">ThingsVis v1.0.24</a></li><li><a href="#thingspanel-v130" class="table-of-contents__link toc-highlight">ThingsPanel v1.3.0</a></li><li><a href="#thingspanel-v12121" class="table-of-contents__link toc-highlight">ThingsPanel v1.2.12.1</a></li><li><a href="#thingspanel-v1212" class="table-of-contents__link toc-highlight">ThingsPanel v1.2.12</a></li><li><a href="#thingsvis-v1023" class="table-of-contents__link toc-highlight">ThingsVis v1.0.23</a></li><li><a href="#thingspanel-v1211" class="table-of-contents__link toc-highlight">ThingsPanel v1.2.11</a></li><li><a href="#thingsvis-v1022" class="table-of-contents__link toc-highlight">ThingsVis v1.0.22</a></li><li><a href="#thingsvis-ver1021-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.21 更新日志</a><ul><li><a href="#功能更新" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1020-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.20 更新日志</a><ul><li><a href="#功能更新-1" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-1" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1019-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.19 更新日志</a><ul><li><a href="#功能更新-2" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-2" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1018-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.18 更新日志</a><ul><li><a href="#功能更新-3" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-3" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver1210-更  新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.10 更新日志</a><ul><li><a href="#功能更新-4" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-4" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver129-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.9 更新日志</a><ul><li><a href="#功能更新-5" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-5" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver1281-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.8.1 更新日志</a><ul><li><a href="#功能更新-6" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-6" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver128-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.8 更新日志</a><ul><li><a href="#功能更新-7" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-7" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingspanel-ver127-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.7 更新日志</a><ul><li><a href="#功能更新-8" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#优化与修复-8" class="table-of-contents__link toc-highlight">优化与修复</a></li></ul></li><li><a href="#thingsvis-ver1017-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.17 更新日志</a><ul><li><a href="#功能更新-9" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#修复与优化" class="table-of-contents__link toc-highlight">修复与优化</a></li></ul></li><li><a href="#thingspanel-ver126-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.6 更新日志</a><ul><li><a href="#功能更新-10" class="table-of-contents__link toc-highlight">功能更新</a></li><li><a href="#体验优化与修复" class="table-of-contents__link toc-highlight">体验优化与修复</a></li></ul></li><li><a href="#thingsvis-ver10161-更新日志" class="table-of-contents__link toc-highlight">ThingsVis-Ver1.0.16.1 更新日志</a><ul><li><a href="#修复内容" class="table-of-contents__link toc-highlight">修复内容</a></li><li><a href="#影响价值" class="table-of-contents__link toc-highlight">影响价值</a></li></ul></li><li><a href="#thingspanel-ver125-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.5 更新日志</a><ul><li><a href="#新增功能" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver124-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.4 更新日志</a><ul><li><a href="#新增功能-1" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-1" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver123-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.3 更新日志</a><ul><li><a href="#新增功能-2" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-2" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver122-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.2 更新日志</a><ul><li><a href="#新增功能-3" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-3" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver121-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.1 更新日志</a><ul><li><a href="#新增功能-4" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-4" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver120-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.2.0 更新日志</a><ul><li><a href="#新增功能-5" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-5" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1115-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.15 更新日志</a><ul><li><a href="#新增功能-6" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-6" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11143-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14.3 更新日志</a><ul><li><a href="#新增功能-7" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-7" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11142-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14.2 更新日志</a><ul><li><a href="#新增功能-8" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-8" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11141-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14.1 更新日志</a><ul><li><a href="#新增功能-9" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-9" class="table-of-contents__link toc-highlight">优化 和修复</a></li></ul></li><li><a href="#thingspanel-ver1114-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.14 更新日志</a><ul><li><a href="#新增功能-10" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-10" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11137-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.13.7 更新日志</a><ul><li><a href="#新增功能-11" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-11" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11136-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.13.6 更新日志</a><ul><li><a href="#新增功能-12" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-12" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver11135-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.13.5 更新日志</a><ul><li><a href="#新增功能-13" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-13" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1112-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.12 更新日志</a><ul><li><a href="#新增功能-14" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-14" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1111-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.11 更新日志</a><ul><li><a href="#新增功能-15" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-15" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver1110-更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.10 更新日志</a><ul><li><a href="#新增功能-16" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-16" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver119更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.9更新日志</a><ul><li><a href="#新增功能-17" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-17" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver118更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.8更新日志</a><ul><li><a href="#新增功能-18" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-18" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver117更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.7更新日志</a><ul><li><a href="#新增功能-19" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-19" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver116更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.6更新日志</a><ul><li><a href="#新增功能-20" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-20" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver115更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.5更新日志</a><ul><li><a href="#新增功能-21" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-21" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver114更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.4更新日志</a><ul><li><a href="#新增功能-22" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-22" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver113更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.3更新日志</a><ul><li><a href="#优化和修复-23" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver112更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver1.1.2更新日志</a><ul><li><a href="#新增功能-23" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-24" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel100更新日志" class="table-of-contents__link toc-highlight">ThingsPanel1.0.0更新日志</a><ul><li><a href="#整体更新" class="table-of-contents__link toc-highlight">整体更新</a></li><li><a href="#设备接入" class="table-of-contents__link toc-highlight">设备接入</a></li><li><a href="#产品管理" class="table-of-contents__link toc-highlight">产品管理</a></li><li><a href="#看板" class="table-of-contents__link toc-highlight">看板</a></li><li><a href="#技术栈" class="table-of-contents__link toc-highlight">技术栈</a></li><li><a href="#自动化与场景联动" class="table-of-contents__link toc-highlight">自动化与场景联动</a></li><li><a href="#用户前端" class="table-of-contents__link toc-highlight">用户前端</a></li></ul></li><li><a href="#thingspanel-ver054更新日志" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.4更新日志</a><ul><li><a href="#新增功能-24" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-25" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver053" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.3</a><ul><li><a href="#新增功能-25" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-26" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver052" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.2</a><ul><li><a href="#新增功能-26" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-27" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver050" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.5.0</a><ul><li><a href="#新增功能-27" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-28" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver048" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.8</a><ul><li><a href="#新增功能-28" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-29" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver047" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.7</a><ul><li><a href="#新增功能-29" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-30" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver046" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.6</a><ul><li><a href="#新增功能-30" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-31" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver045" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.5</a><ul><li><a href="#新增功能-31" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-32" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver040" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.4.0</a></li><li><a href="#thingspanel-ver030" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.3.0</a><ul><li><a href="#新增功能-32" class="table-of-contents__link toc-highlight">新增功能</a></li><li><a href="#优化和修复-33" class="table-of-contents__link toc-highlight">优化和修复</a></li></ul></li><li><a href="#thingspanel-ver020" class="table-of-contents__link toc-highlight">ThingsPanel-Ver0.2.0</a><ul><li><a href="#本次新增功能" class="table-of-contents__link toc-highlight">本次新增功能</a></li><li><a href="#本次优化和修复的缺陷" class="table-of-contents__link toc-highlight">本次优化和修复的缺陷</a></li></ul></li></ul></div></div></div></div></main></div></div></div></div>
 </body>
 </html>
