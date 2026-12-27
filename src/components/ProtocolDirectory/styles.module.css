@@ -1,0 +1,202 @@
+.directory {
+  --accent: var(--ifm-color-primary);
+  --muted: var(--ifm-color-emphasis-700);
+  --rule: var(--ifm-color-emphasis-300);
+  container-type: inline-size;
+  margin-bottom: var(--ifm-spacing-vertical);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+:global([data-theme='dark']) .directory {
+  --accent: #a9c1ff;
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1.35fr;
+  gap: 0.5rem;
+}
+
+.filters > * {
+  min-width: 0;
+  width: 100%;
+  padding: 0.5rem;
+  color: inherit;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-500);
+  border-radius: var(--ifm-global-radius);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+
+.filters input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.4rem 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.status button {
+  padding: 0.35rem 0;
+  background: none;
+  border: 0;
+  color: var(--accent);
+  cursor: pointer;
+  font: inherit;
+}
+
+.status button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+.directory :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.table {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+  overflow: visible;
+  overflow-wrap: anywhere;
+}
+
+.table tr,
+.table tr:nth-child(even),
+.table thead,
+.table th,
+.table td {
+  border: none;
+  background: none;
+}
+
+.table th,
+.table td {
+  text-align: start;
+  vertical-align: middle;
+  padding: 0.65rem 0.6rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.table thead th:first-child {
+  width: 30%;
+}
+
+.table thead th:last-child {
+  width: 23%;
+}
+
+.table .group th {
+  padding-block: 0.4rem;
+  background: var(--ifm-color-emphasis-100);
+  color: var(--accent);
+}
+
+.group span,
+.protocol span {
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.protocol {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.protocol img {
+  flex-shrink: 0;
+}
+
+.protocol span {
+  display: block;
+  margin-top: 0.15rem;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  font-size: 0.875rem;
+}
+
+.links a {
+  color: var(--accent);
+}
+
+.links a:hover,
+.status button:enabled:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Docusaurus sidebars can leave a narrow article even on a desktop screen. */
+@container (max-width: 42rem) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters > * {
+    font-size: 1rem;
+  }
+
+  .filters input {
+    grid-column: 1 / -1;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table,
+  .table tbody,
+  .table tr,
+  .table th,
+  .table td {
+    display: block;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.2rem 0.4rem;
+    border: none;
+  }
+
+  .table th[scope='row'] {
+    padding-top: 0.75rem;
+    font-size: 1rem;
+  }
+
+  .table td:last-child {
+    padding-bottom: 0.65rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .links a {
+    padding-block: 0.25rem;
+  }
+}
+
+@container (max-width: 24rem) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+}
