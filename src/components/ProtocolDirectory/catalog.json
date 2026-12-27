@@ -1,0 +1,2204 @@
+[
+  {
+    "id": "homeassistant",
+    "name": [
+      "Home Assistant",
+      "Home Assistant"
+    ],
+    "summary": [
+      "将智能家居设备和实体接入 ThingsPanel。",
+      "View the state of devices and entities managed by Home Assistant."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ],
+      [
+        "智能家居",
+        "智能照明"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/homeassistant"
+  },
+  {
+    "id": "modbus",
+    "name": [
+      "Modbus TCP / RTU",
+      "Modbus TCP / RTU"
+    ],
+    "summary": [
+      "采集工业仪表、传感器和控制器的寄存器数据。",
+      "Read registers from meters, sensors and controllers over TCP or serial RTU."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "仪表采集"
+      ],
+      [
+        "工业制造",
+        "传感器采集"
+      ],
+      [
+        "电力能源",
+        "电表抄表"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/modbus",
+    "docs": [
+      [
+        "modbus",
+        "RTU 接入",
+        "RTU setup"
+      ],
+      [
+        "modbus-tcp-direct",
+        "TCP 直连与网关",
+        "TCP direct and gateway"
+      ],
+      [
+        "modbus-room",
+        "机房监测示例",
+        "Server room example"
+      ]
+    ]
+  },
+  {
+    "id": "bacnet",
+    "name": [
+      "BACnet",
+      "BACnet"
+    ],
+    "summary": [
+      "接入楼宇自控系统中的空调、照明等设备。",
+      "Monitor air conditioning and lighting in building automation systems."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "空调监控"
+      ],
+      [
+        "楼宇园区",
+        "智能照明"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/bacnet"
+  },
+  {
+    "id": "http",
+    "name": [
+      "HTTP 接入",
+      "HTTP"
+    ],
+    "summary": [
+      "接收设备通过 HTTP 请求上报的数据。",
+      "Receive data that devices send in HTTP requests."
+    ],
+    "uses": [
+      [
+        "通用接入",
+        "设备数据上报"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/http",
+    "docs": [
+      [
+        "http",
+        "HTTP 接入",
+        "HTTP setup"
+      ]
+    ]
+  },
+  {
+    "id": "tcp",
+    "name": [
+      "TCP 接入",
+      "TCP"
+    ],
+    "summary": [
+      "通过 TCP 连接接收设备报文。",
+      "Receive device messages over TCP connections."
+    ],
+    "uses": [
+      [
+        "通用接入",
+        "自定义报文"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/tcp",
+    "docs": [
+      [
+        "tcp",
+        "TCP 接入",
+        "TCP setup"
+      ]
+    ]
+  },
+  {
+    "id": "matter",
+    "name": [
+      "Matter",
+      "Matter"
+    ],
+    "summary": [
+      "通过 Matter 控制器接入智能家居设备。",
+      "Connect smart home devices through a Matter controller."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ],
+      [
+        "智能家居",
+        "智能照明"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/matter",
+    "docs": [
+      [
+        "matter",
+        "Matter 接入",
+        "Matter setup"
+      ]
+    ]
+  },
+  {
+    "id": "zigbee2mqtt",
+    "name": [
+      "Zigbee2MQTT",
+      "Zigbee2MQTT"
+    ],
+    "summary": [
+      "通过 MQTT 网关接入 Zigbee 传感器和开关。",
+      "Collect sensor readings and switch states from Zigbee devices over MQTT."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "温湿度监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/zigbee2mqtt",
+    "docs": [
+      [
+        "zigbee2mqtt",
+        "Zigbee2MQTT 接入",
+        "Zigbee2MQTT setup"
+      ]
+    ]
+  },
+  {
+    "id": "xiaomi",
+    "name": [
+      "米家 Xiaomi",
+      "Xiaomi Home"
+    ],
+    "summary": [
+      "云端可查看中国区 vchon.sensor_ht.mbs17 温湿度计的温度和湿度。局域网可查看 chuangmi.plug.v3 和 v3old 插座的实时功率。需要账号会话或插座地址和授权密钥。不提供设备操作。",
+      "View temperature and humidity from a vchon.sensor_ht.mbs17 via Xiaomi Cloud in mainland China, or live power from a chuangmi.plug.v3 or v3old on the LAN. Neither mode controls devices."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/xiaomi",
+    "anchor": "xiaomi-and-cameras"
+  },
+  {
+    "id": "chirpstack",
+    "name": [
+      "ChirpStack",
+      "ChirpStack"
+    ],
+    "summary": [
+      "接入 LoRaWAN 平台管理的无线终端。",
+      "Collect data from LoRaWAN devices managed by ChirpStack."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "环境监测"
+      ],
+      [
+        "无线设备",
+        "低功耗终端"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/chirpstack",
+    "docs": [
+      [
+        "service_connect/chirpstack",
+        "LoRaWAN 网关接入",
+        "LoRaWAN gateway setup"
+      ]
+    ]
+  },
+  {
+    "id": "ezviz",
+    "name": [
+      "萤石云 EZVIZ",
+      "EZVIZ"
+    ],
+    "summary": [
+      "将萤石开放平台的摄像头接入视频监控系统。",
+      "Connect cameras through the EZVIZ cloud platform."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ezviz",
+    "docs": [
+      [
+        "ezviz",
+        "萤石云接入",
+        "EZVIZ setup"
+      ]
+    ]
+  },
+  {
+    "id": "go2rtc",
+    "name": [
+      "go2rtc",
+      "go2rtc"
+    ],
+    "summary": [
+      "可查看 go2rtc 中已登记视频流是否活跃，以及当前发布端和观看端数量。需要可访问的 HTTPS 地址和流名称。不会显示画面或操作摄像头。",
+      "Check whether a named stream is active and count publishers and viewers over HTTPS. No video or camera controls are shown."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/go2rtc",
+    "anchor": "xiaomi-and-cameras"
+  },
+  {
+    "id": "srs",
+    "name": [
+      "SRS",
+      "SRS"
+    ],
+    "summary": [
+      "使用 SRS 流媒体服务器作为视频网关。",
+      "Use an SRS media server as a video gateway."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/srs"
+  },
+  {
+    "id": "wvp",
+    "name": [
+      "WVP",
+      "WVP"
+    ],
+    "summary": [
+      "对接 WVP 视频平台中的国标监控设备。",
+      "Connect GB28181 surveillance devices managed by WVP."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/wvp"
+  },
+  {
+    "id": "mqtt",
+    "name": [
+      "MQTT",
+      "MQTT"
+    ],
+    "summary": [
+      "通过发布和订阅主题接收设备遥测。",
+      "Receive device telemetry through MQTT topic subscriptions."
+    ],
+    "uses": [
+      [
+        "通用接入",
+        "设备数据上报"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/mqtt",
+    "docs": [
+      [
+        "mqtt",
+        "MQTT 直连",
+        "MQTT direct"
+      ],
+      [
+        "gateway",
+        "MQTT 网关",
+        "MQTT gateway"
+      ],
+      [
+        "mqtt-device-rule",
+        "直连设备通信规范",
+        "Device messaging"
+      ],
+      [
+        "mqtt-gateway-rule",
+        "网关通信规范",
+        "Gateway messaging"
+      ],
+      [
+        "customize-theme-message",
+        "自定义主题和消息",
+        "Custom topics and messages"
+      ],
+      [
+        "non_standard_access",
+        "非标准 MQTT 接入",
+        "Nonstandard MQTT"
+      ],
+      [
+        "onetype_onekey_access",
+        "一型一密接入",
+        "Template-based authentication"
+      ]
+    ]
+  },
+  {
+    "id": "gb26875",
+    "name": [
+      "GB26875.3-2011 报警协议",
+      "GB 26875.3-2011 fire alarms"
+    ],
+    "summary": [
+      "接收城市消防远程监控系统的报警信息。",
+      "Receive alarms from remote fire monitoring systems."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "消防报警"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/gb26875"
+  },
+  {
+    "id": "esp32",
+    "name": [
+      "ESP32 小智",
+      "Xiaozhi ESP32"
+    ],
+    "summary": [
+      "将小智语音设备与物联网场景联动。",
+      "Link Xiaozhi voice devices to IoT scenes."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "语音交互"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/esp32"
+  },
+  {
+    "id": "plc4x",
+    "name": [
+      "Apache PLC4X",
+      "Apache PLC4X"
+    ],
+    "summary": [
+      "把 PLC 标签映射成 ThingsPanel 遥测字段。",
+      "Map PLC tags to ThingsPanel telemetry fields."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "PLC采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/plc4x"
+  },
+  {
+    "id": "modbus-direct",
+    "name": [
+      "Modbus TCP 直连",
+      "Modbus TCP direct"
+    ],
+    "summary": [
+      "由平台直接连接 Modbus TCP 设备。",
+      "Connect directly to Modbus TCP devices from ThingsPanel."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "仪表采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/modbus-direct",
+    "docs": [
+      [
+        "modbus-tcp-direct",
+        "TCP 直连与网关",
+        "TCP direct and gateway"
+      ],
+      [
+        "modbus-room",
+        "机房监测示例",
+        "Server room example"
+      ]
+    ]
+  },
+  {
+    "id": "gb28181",
+    "name": [
+      "GB28181 国标视频",
+      "GB28181 video"
+    ],
+    "summary": [
+      "接入国标摄像机和视频平台。",
+      "Connect cameras and video platforms that use GB28181."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/gb28181",
+    "docs": [
+      [
+        "gb28181",
+        "国标摄像头接入",
+        "GB28181 camera setup"
+      ]
+    ]
+  },
+  {
+    "id": "opcua",
+    "name": [
+      "OPC-UA",
+      "OPC-UA"
+    ],
+    "summary": [
+      "读取工业服务器的节点数据。",
+      "Read node values from industrial OPC UA servers."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "产线监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/opcua",
+    "docs": [
+      [
+        "opc-ua",
+        "OPC-UA 接入",
+        "OPC UA setup"
+      ]
+    ]
+  },
+  {
+    "id": "beidou",
+    "name": [
+      "北斗二号 / 三号",
+      "BeiDou-2 / BeiDou-3"
+    ],
+    "summary": [
+      "通过北斗短报文接入野外终端。",
+      "Receive data from remote field terminals via BeiDou short messages."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "野外通信"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/beidou"
+  },
+  {
+    "id": "sl651",
+    "name": [
+      "水文 SL651-2014",
+      "Hydrology SL 651-2014"
+    ],
+    "summary": [
+      "汇集水位和雨量站数据。",
+      "Collect water levels and rainfall from monitoring stations."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "水文监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/sl651"
+  },
+  {
+    "id": "iec104",
+    "name": [
+      "IEC104",
+      "IEC104"
+    ],
+    "summary": [
+      "采集电力系统遥测和遥信。",
+      "Collect measurements and status signals from power grid equipment."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "电网监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/iec104"
+  },
+  {
+    "id": "snmp",
+    "name": [
+      "SNMP",
+      "SNMP"
+    ],
+    "summary": [
+      "轮询网络设备和 UPS 指标。",
+      "Poll network equipment and uninterruptible power supplies for operating metrics."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "机房监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/snmp"
+  },
+  {
+    "id": "knx",
+    "name": [
+      "KNX",
+      "KNX"
+    ],
+    "summary": [
+      "接入楼宇照明和空调总线。",
+      "Monitor lighting and air conditioning on a KNX building bus."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "空调监控"
+      ],
+      [
+        "楼宇园区",
+        "智能照明"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/knx"
+  },
+  {
+    "id": "mesh",
+    "name": [
+      "Bluetooth Mesh",
+      "Bluetooth Mesh"
+    ],
+    "summary": [
+      "采集蓝牙网状网络设备状态。",
+      "Collect device status from a Bluetooth mesh network."
+    ],
+    "uses": [
+      [
+        "无线设备",
+        "蓝牙采集"
+      ],
+      [
+        "无线设备",
+        "无线组网监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/mesh"
+  },
+  {
+    "id": "zwave",
+    "name": [
+      "Z-Wave",
+      "Z-Wave"
+    ],
+    "summary": [
+      "连接家庭传感器和开关。",
+      "Connect home sensors and switches."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/zwave"
+  },
+  {
+    "id": "coap",
+    "name": [
+      "CoAP",
+      "CoAP"
+    ],
+    "summary": [
+      "接收低功耗终端数据。",
+      "Receive readings from low-power devices."
+    ],
+    "uses": [
+      [
+        "无线设备",
+        "低功耗终端"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/coap",
+    "docs": [
+      [
+        "coap",
+        "CoAP 接入",
+        "CoAP setup"
+      ]
+    ]
+  },
+  {
+    "id": "lwm2m",
+    "name": [
+      "LwM2M",
+      "LwM2M"
+    ],
+    "summary": [
+      "管理低功耗设备的对象和资源。",
+      "Manage objects and resources on low-power devices."
+    ],
+    "uses": [
+      [
+        "无线设备",
+        "低功耗终端"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/lwm2m"
+  },
+  {
+    "id": "hj212",
+    "name": [
+      "HJ212",
+      "HJ212"
+    ],
+    "summary": [
+      "采集环境监测数采仪数据。",
+      "Collect readings from environmental monitoring data loggers."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "污染源监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/hj212"
+  },
+  {
+    "id": "iec61850",
+    "name": [
+      "IEC61850",
+      "IEC61850"
+    ],
+    "summary": [
+      "接入变电站智能电子设备。",
+      "Connect intelligent electronic devices in substations."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "电网监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/iec61850"
+  },
+  {
+    "id": "jt808",
+    "name": [
+      "JT/T 808",
+      "JT/T 808"
+    ],
+    "summary": [
+      "汇集车载终端定位和告警。",
+      "Collect positions and alerts from vehicle terminals."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "车辆定位"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/jt808"
+  },
+  {
+    "id": "udp",
+    "name": [
+      "通用 UDP",
+      "UDP Generic"
+    ],
+    "summary": [
+      "解析自定义 UDP 数据报。",
+      "Parse custom UDP datagrams."
+    ],
+    "uses": [
+      [
+        "通用接入",
+        "自定义报文"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/udp",
+    "docs": [
+      [
+        "udp",
+        "UDP 接入",
+        "UDP setup"
+      ]
+    ]
+  },
+  {
+    "id": "serial",
+    "name": [
+      "通用串口",
+      "Serial Generic"
+    ],
+    "summary": [
+      "接入 RS232 或 RS485 串口设备。",
+      "Connect serial devices over RS-232 or RS-485."
+    ],
+    "uses": [
+      [
+        "通用接入",
+        "自定义报文"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/serial",
+    "docs": [
+      [
+        "Serial",
+        "串口接入",
+        "Serial setup"
+      ]
+    ]
+  },
+  {
+    "id": "dlt645",
+    "name": [
+      "DL/T 645-2007 电表",
+      "DL/T 645-2007 electricity meters"
+    ],
+    "summary": [
+      "通过 RS485 串口或 TCP 透传轮询多台电表，查看三相电压、电流、总有功功率和正向有功总电能。",
+      "Poll meters over RS-485 or a TCP bridge for three-phase voltage and current, total active power and cumulative imported active energy."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "电表抄表"
+      ],
+      [
+        "电力能源",
+        "能耗监测"
+      ],
+      [
+        "楼宇园区",
+        "园区抄表"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/dlt645"
+  },
+  {
+    "id": "hikvision",
+    "name": [
+      "海康综合安防平台",
+      "Hikvision iSecure Center"
+    ],
+    "summary": [
+      "同步海康 ISC 视频资源和报警。",
+      "Sync video resources and alarms from Hikvision iSecure Center."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/hikvision",
+    "docs": [
+      [
+        "service_connect/isecure_center",
+        "海康综合安防平台接入",
+        "iSecure Center setup"
+      ]
+    ]
+  },
+  {
+    "id": "onenet",
+    "name": [
+      "中国移动 OneNET",
+      "China Mobile OneNET"
+    ],
+    "summary": [
+      "同步运营商平台设备数据。",
+      "Sync device data from China Mobile OneNET."
+    ],
+    "uses": [
+      [
+        "通用接入",
+        "运营商平台接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/onenet",
+    "docs": [
+      [
+        "service_connect/onenet",
+        "移动平台接入",
+        "OneNET setup"
+      ]
+    ]
+  },
+  {
+    "id": "ctwing",
+    "name": [
+      "中国电信 CTWing",
+      "China Telecom CTWing"
+    ],
+    "summary": [
+      "接收天翼物联网终端数据。",
+      "Receive data from devices connected to China Telecom CTWing."
+    ],
+    "uses": [
+      [
+        "通用接入",
+        "运营商平台接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ctwing",
+    "docs": [
+      [
+        "service_connect/ctwing",
+        "电信平台接入",
+        "CTWing setup"
+      ]
+    ]
+  },
+  {
+    "id": "ikea",
+    "name": [
+      "IKEA Tradfri",
+      "IKEA Tradfri"
+    ],
+    "summary": [
+      "通过网关接入宜家灯具和插座。",
+      "Connect IKEA lights and smart plugs through a gateway."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "智能照明"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ikea"
+  },
+  {
+    "id": "weather",
+    "name": [
+      "OpenWeatherMap",
+      "OpenWeatherMap"
+    ],
+    "summary": [
+      "获取指定地点的气象数据。",
+      "Retrieve weather data for a specific location."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "气象监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/weather"
+  },
+  {
+    "id": "sparkplug",
+    "name": [
+      "Sparkplug B",
+      "Sparkplug B"
+    ],
+    "summary": [
+      "通过 MQTT 采集边缘节点和设备的 Sparkplug B 指标。",
+      "Collect Sparkplug B metrics from edge nodes and devices over MQTT."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "产线监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/sparkplug"
+  },
+  {
+    "id": "io-link",
+    "name": [
+      "IO-Link",
+      "IO-Link"
+    ],
+    "summary": [
+      "通过 ifm 主站读取 IO-Link 传感器的过程数据。",
+      "Read process data from IO-Link sensors through an ifm master."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "传感器采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/io-link"
+  },
+  {
+    "id": "mc-slmp",
+    "name": [
+      "三菱 MC / SLMP",
+      "Mitsubishi MC / SLMP"
+    ],
+    "summary": [
+      "用三菱 MC / SLMP 3E 二进制帧读取 D 和 M 软元件。",
+      "Read D and M devices in Mitsubishi PLCs using MC/SLMP binary 3E frames."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "PLC采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/mc-slmp"
+  },
+  {
+    "id": "fins",
+    "name": [
+      "欧姆龙 FINS",
+      "Omron FINS"
+    ],
+    "summary": [
+      "通过欧姆龙 FINS 读取 DM 和 CIO 区的寄存器。",
+      "Read registers in the DM and CIO areas of Omron PLCs."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "PLC采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/fins"
+  },
+  {
+    "id": "profinet",
+    "name": [
+      "PROFINET IO",
+      "PROFINET IO"
+    ],
+    "summary": [
+      "通过西门子 S7 主站读取已映射的 PROFINET IO 数据。",
+      "Read mapped PROFINET IO data through a Siemens S7 controller."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "PLC采集"
+      ],
+      [
+        "工业制造",
+        "产线监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/profinet"
+  },
+  {
+    "id": "focas",
+    "name": [
+      "FANUC FOCAS",
+      "FANUC FOCAS"
+    ],
+    "summary": [
+      "通过 FANUC FOCAS 读取机床主轴、进给和运行状态。",
+      "Monitor spindle speed, feed and machine status via FANUC FOCAS."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "机床监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/focas"
+  },
+  {
+    "id": "mtconnect",
+    "name": [
+      "MTConnect",
+      "MTConnect"
+    ],
+    "summary": [
+      "从 MTConnect Agent 发现机床数据项并读取当前值。",
+      "Discover machine data items and read their current values from an MTConnect agent."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "机床监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/mtconnect"
+  },
+  {
+    "id": "hostlink",
+    "name": [
+      "欧姆龙 Host Link",
+      "Omron Host Link"
+    ],
+    "summary": [
+      "通过欧姆龙 Host Link C-mode 读取连续 DM 字。",
+      "Read consecutive DM words from Omron PLCs using Host Link C-mode."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "PLC采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/hostlink"
+  },
+  {
+    "id": "fx-serial",
+    "name": [
+      "三菱 FX Serial",
+      "Mitsubishi FX Serial"
+    ],
+    "summary": [
+      "通过串口服务器读取三菱 FX 系列 PLC 的 D 寄存器。",
+      "Read D registers from Mitsubishi FX PLCs through a serial device server."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "PLC采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/fx-serial"
+  },
+  {
+    "id": "ethercat",
+    "name": [
+      "EtherCAT",
+      "EtherCAT"
+    ],
+    "summary": [
+      "借助 IgH EtherCAT 主站读取从站的 CoE 对象。",
+      "Read CoE objects from EtherCAT slaves through an IgH master."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "产线监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ethercat"
+  },
+  {
+    "id": "hart",
+    "name": [
+      "HART",
+      "HART"
+    ],
+    "summary": [
+      "通过 HART 调制解调器读取现场仪表的主变量。",
+      "Read the primary variable from field instruments using a HART modem."
+    ],
+    "uses": [
+      [
+        "工业制造",
+        "仪表采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/hart"
+  },
+  {
+    "id": "ocpp",
+    "name": [
+      "OCPP",
+      "OCPP"
+    ],
+    "summary": [
+      "通过 OCPP 网桥读取充电桩的功率和电量。",
+      "Read power and energy measurements from EV chargers through an OCPP bridge."
+    ],
+    "uses": [
+      [
+        "新能源",
+        "充电桩监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ocpp"
+  },
+  {
+    "id": "sunspec",
+    "name": [
+      "SunSpec Modbus",
+      "SunSpec Modbus"
+    ],
+    "summary": [
+      "通过 SunSpec Modbus 读取逆变器模型和发电数据。",
+      "Read inverter model information and power generation data via SunSpec Modbus."
+    ],
+    "uses": [
+      [
+        "新能源",
+        "光伏发电"
+      ],
+      [
+        "新能源",
+        "逆变器监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/sunspec"
+  },
+  {
+    "id": "dlt698",
+    "name": [
+      "DL/T 698.45",
+      "DL/T 698.45"
+    ],
+    "summary": [
+      "通过 DL/T 698.45 明文读取指定电表数据对象。",
+      "Read selected meter data objects using unencrypted DL/T 698.45 messages."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "电表抄表"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/dlt698"
+  },
+  {
+    "id": "dlms",
+    "name": [
+      "DLMS/COSEM",
+      "DLMS/COSEM"
+    ],
+    "summary": [
+      "通过 DLMS/COSEM TCP WRAPPER 读取电表对象。",
+      "Read electricity meter objects using the DLMS/COSEM wrapper over TCP."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "电表抄表"
+      ],
+      [
+        "电力能源",
+        "能耗监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/dlms"
+  },
+  {
+    "id": "ocpi",
+    "name": [
+      "OCPI",
+      "OCPI"
+    ],
+    "summary": [
+      "从 OCPI Locations 接口同步充电设施和 EVSE 状态。",
+      "Sync charging locations and EVSE status through the OCPI Locations API."
+    ],
+    "uses": [
+      [
+        "新能源",
+        "充电桩监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ocpi"
+  },
+  {
+    "id": "dnp3",
+    "name": [
+      "DNP3",
+      "DNP3"
+    ],
+    "summary": [
+      "作为 DNP3 主站，通过 TCP 读取从站的静态模拟量与二进制输入。",
+      "Poll a DNP3 outstation over TCP for static analog and binary inputs."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "电网监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/dnp3"
+  },
+  {
+    "id": "ieee2030-5",
+    "name": [
+      "IEEE 2030.5",
+      "IEEE 2030.5"
+    ],
+    "summary": [
+      "通过 IEEE 2030.5 读取分布式能源设备清单和运行状态。",
+      "Retrieve a list of distributed energy resources and their operating status."
+    ],
+    "uses": [
+      [
+        "新能源",
+        "逆变器监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ieee2030-5"
+  },
+  {
+    "id": "openadr",
+    "name": [
+      "OpenADR",
+      "OpenADR"
+    ],
+    "summary": [
+      "作为 OpenADR 2.0b VEN 从 VTN 读取需求响应事件。",
+      "Read demand response events from a VTN as an OpenADR 2.0b VEN."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "需求响应"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/openadr"
+  },
+  {
+    "id": "eebus",
+    "name": [
+      "EEBUS",
+      "EEBUS"
+    ],
+    "summary": [
+      "通过 EEBUS SHIP 和 SPINE 采集能源设备数据。",
+      "Collect energy device data using EEBUS SHIP and SPINE."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "能耗监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/eebus"
+  },
+  {
+    "id": "ros2",
+    "name": [
+      "ROS 2 / DDS",
+      "ROS 2 / DDS"
+    ],
+    "summary": [
+      "通过 rosbridge 订阅 ROS 2 主题并读取消息字段。",
+      "Subscribe to ROS 2 topics via rosbridge and extract message fields."
+    ],
+    "uses": [
+      [
+        "机器人",
+        "移动机器人"
+      ],
+      [
+        "机器人",
+        "机器人状态监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ros2"
+  },
+  {
+    "id": "vda5050",
+    "name": [
+      "VDA 5050",
+      "VDA 5050"
+    ],
+    "summary": [
+      "订阅 VDA 5050 移动机器人的 MQTT 状态消息。",
+      "Subscribe to MQTT status messages from VDA 5050 mobile robots."
+    ],
+    "uses": [
+      [
+        "机器人",
+        "移动机器人"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/vda5050"
+  },
+  {
+    "id": "zenoh",
+    "name": [
+      "Zenoh",
+      "Zenoh"
+    ],
+    "summary": [
+      "通过 Zenoh REST 插件采集键值资源。",
+      "Read key-value data through the Zenoh REST plugin."
+    ],
+    "uses": [
+      [
+        "机器人",
+        "环境监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/zenoh"
+  },
+  {
+    "id": "mavlink",
+    "name": [
+      "MAVLink",
+      "MAVLink"
+    ],
+    "summary": [
+      "读取 MAVLink 飞控的心跳、电池和卫星定位数据。",
+      "Read heartbeat, battery and satellite positioning data from a flight controller."
+    ],
+    "uses": [
+      [
+        "机器人",
+        "无人机监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/mavlink"
+  },
+  {
+    "id": "dji-cloud",
+    "name": [
+      "DJI Cloud API",
+      "DJI Cloud API"
+    ],
+    "summary": [
+      "订阅 DJI Cloud API 中已授权机场的 MQTT OSD 上报。",
+      "Subscribe to MQTT OSD reports from authorized DJI docks via the DJI Cloud API."
+    ],
+    "uses": [
+      [
+        "机器人",
+        "无人机监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/dji-cloud"
+  },
+  {
+    "id": "opcua-robotics",
+    "name": [
+      "OPC UA Robotics",
+      "OPC UA Robotics"
+    ],
+    "summary": [
+      "通过 OPC UA 浏览机器人控制器变量并读取当前值。",
+      "Browse robot controller variables and read their current values over OPC UA."
+    ],
+    "uses": [
+      [
+        "机器人",
+        "机器人状态监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/opcua-robotics"
+  },
+  {
+    "id": "massrobotics",
+    "name": [
+      "MassRobotics AMR",
+      "MassRobotics AMR"
+    ],
+    "summary": [
+      "通过 WebSocket 接收 MassRobotics AMR 身份和状态报告。",
+      "Receive mobile robot identity and status reports over WebSocket."
+    ],
+    "uses": [
+      [
+        "机器人",
+        "移动机器人"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/massrobotics"
+  },
+  {
+    "id": "cjt188",
+    "name": [
+      "CJ/T 188",
+      "CJ/T 188"
+    ],
+    "summary": [
+      "通过串口透传网关读取 CJ/T 188 水表的累计用量。",
+      "Read cumulative water consumption from CJ/T 188 meters through a serial gateway."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "水表抄表"
+      ],
+      [
+        "楼宇园区",
+        "园区抄表"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/cjt188"
+  },
+  {
+    "id": "mbus",
+    "name": [
+      "M-Bus",
+      "M-Bus"
+    ],
+    "summary": [
+      "经透明传输的 M-Bus 主站读取有线仪表报文。",
+      "Read wired meter messages through an M-Bus master in transparent mode."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "园区抄表"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/mbus"
+  },
+  {
+    "id": "wmbus",
+    "name": [
+      "Wireless M-Bus",
+      "Wireless M-Bus"
+    ],
+    "summary": [
+      "接收 wmbusmeters 解码后的 Wireless M-Bus 数据流。",
+      "Receive Wireless M-Bus data decoded by wmbusmeters."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "水表抄表"
+      ],
+      [
+        "楼宇园区",
+        "园区抄表"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/wmbus"
+  },
+  {
+    "id": "oms",
+    "name": [
+      "OMS",
+      "OMS"
+    ],
+    "summary": [
+      "用 wmbusmeters 解析 OMS 计量仪表报文。",
+      "Decode OMS meter messages using wmbusmeters."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "园区抄表"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/oms"
+  },
+  {
+    "id": "sdi12",
+    "name": [
+      "SDI-12",
+      "SDI-12"
+    ],
+    "summary": [
+      "通过 SDI-12 串口桥读取环境传感器的多项测量值。",
+      "Read multiple measurements from environmental sensors through an SDI-12 serial bridge."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "水文监测"
+      ],
+      [
+        "水利环保",
+        "气象监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/sdi12"
+  },
+  {
+    "id": "dali2",
+    "name": [
+      "DALI-2",
+      "DALI-2"
+    ],
+    "summary": [
+      "通过 daliserver 读取 DALI 照明设备的状态和亮度。",
+      "Check light status and brightness through daliserver."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "智能照明"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/dali2"
+  },
+  {
+    "id": "enocean",
+    "name": [
+      "EnOcean",
+      "EnOcean"
+    ],
+    "summary": [
+      "从 EnOcean ESP3 网关读取无线传感器报文。",
+      "Receive wireless sensor messages from an EnOcean ESP3 gateway."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "温湿度监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/enocean"
+  },
+  {
+    "id": "can-dbc",
+    "name": [
+      "CAN + DBC",
+      "CAN + DBC"
+    ],
+    "summary": [
+      "使用 DBC 文件解析 CAN 总线帧中的信号。",
+      "Decode signals in CAN frames using a DBC file."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "车辆状态监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/can-dbc"
+  },
+  {
+    "id": "j1939",
+    "name": [
+      "SAE J1939",
+      "SAE J1939"
+    ],
+    "summary": [
+      "按 SAE J1939 源地址和 PGN 解析车辆 CAN 广播。",
+      "Parse vehicle CAN broadcasts by SAE J1939 source address and PGN."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "车辆状态监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/j1939"
+  },
+  {
+    "id": "gb32960",
+    "name": [
+      "GB/T 32960",
+      "GB/T 32960"
+    ],
+    "summary": [
+      "接收 GB/T 32960.3-2016 未加密的 T-BOX 车辆报文。",
+      "Receive unencrypted GB/T 32960.3-2016 messages from vehicle telematics units."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "车辆状态监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/gb32960"
+  },
+  {
+    "id": "obd2",
+    "name": [
+      "OBD-II",
+      "OBD-II"
+    ],
+    "summary": [
+      "通过 ELM327 Wi-Fi 适配器读取 OBD-II 实时数据。",
+      "Read live OBD-II data through an ELM327 Wi-Fi adapter."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "车辆状态监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/obd2"
+  },
+  {
+    "id": "jt1078",
+    "name": [
+      "JT/T 1078",
+      "JT/T 1078"
+    ],
+    "summary": [
+      "从 JT/T 1078 TCP 媒体流读取终端和逻辑通道状态。",
+      "Check terminal and logical channel status from JT/T 1078 media streams over TCP."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "车载视频"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/jt1078"
+  },
+  {
+    "id": "nmea0183",
+    "name": [
+      "NMEA 0183",
+      "NMEA 0183"
+    ],
+    "summary": [
+      "从 TCP 数据流解析 NMEA 0183 的 GGA 和 RMC 语句。",
+      "Parse GGA and RMC sentences from an NMEA 0183 stream over TCP."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "车辆定位"
+      ],
+      [
+        "交通运输",
+        "船舶导航"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/nmea0183"
+  },
+  {
+    "id": "nmea2000",
+    "name": [
+      "NMEA 2000",
+      "NMEA 2000"
+    ],
+    "summary": [
+      "通过 Signal K 读取已解码的 NMEA 2000 船舶数据。",
+      "Read decoded NMEA 2000 vessel data through Signal K."
+    ],
+    "uses": [
+      [
+        "交通运输",
+        "船舶导航"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/nmea2000"
+  },
+  {
+    "id": "ble-gatt",
+    "name": [
+      "BLE GATT",
+      "BLE GATT"
+    ],
+    "summary": [
+      "连接低功耗蓝牙设备，读取指定的 GATT 特征值。",
+      "Connect to a Bluetooth Low Energy device and read selected GATT characteristics."
+    ],
+    "uses": [
+      [
+        "无线设备",
+        "蓝牙采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ble-gatt"
+  },
+  {
+    "id": "ble-adv",
+    "name": [
+      "BLE 广播",
+      "BLE advertising"
+    ],
+    "summary": [
+      "扫描 BLE 广播，提取信号强度和信标标识。",
+      "Scan BLE advertisements for signal strength and beacon identifiers."
+    ],
+    "uses": [
+      [
+        "无线设备",
+        "蓝牙采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/ble-adv"
+  },
+  {
+    "id": "bthome",
+    "name": [
+      "BTHome",
+      "BTHome"
+    ],
+    "summary": [
+      "扫描未加密的 BTHome v2 低功耗蓝牙广播。",
+      "Scan unencrypted BTHome v2 Bluetooth Low Energy advertisements."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "温湿度监测"
+      ],
+      [
+        "无线设备",
+        "蓝牙采集"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/bthome"
+  },
+  {
+    "id": "esphome",
+    "name": [
+      "ESPHome Native API",
+      "ESPHome Native API"
+    ],
+    "summary": [
+      "使用 ESPHome Native API 读取节点实体状态。",
+      "Read entity states from ESPHome nodes using the native API."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/esphome"
+  },
+  {
+    "id": "thread",
+    "name": [
+      "Thread",
+      "Thread"
+    ],
+    "summary": [
+      "通过 OpenThread 边界路由器读取 Thread 网络状态。",
+      "Check Thread network status through an OpenThread border router."
+    ],
+    "uses": [
+      [
+        "无线设备",
+        "无线组网监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/thread"
+  },
+  {
+    "id": "wisun",
+    "name": [
+      "Wi-SUN FAN",
+      "Wi-SUN FAN"
+    ],
+    "summary": [
+      "通过 Silicon Labs wsbrd 读取 Wi-SUN FAN 网络节点信息。",
+      "Read Wi-SUN FAN node information through Silicon Labs wsbrd."
+    ],
+    "uses": [
+      [
+        "无线设备",
+        "无线组网监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/wisun"
+  },
+  {
+    "id": "uwb",
+    "name": [
+      "UWB 定位",
+      "UWB positioning"
+    ],
+    "summary": [
+      "通过 omlox Hub v2 读取 UWB 标签的实时坐标。",
+      "Read live UWB tag coordinates through omlox Hub v2."
+    ],
+    "uses": [
+      [
+        "楼宇园区",
+        "室内定位"
+      ],
+      [
+        "无线设备",
+        "室内定位"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/uwb"
+  },
+  {
+    "id": "xiaomi-mina",
+    "name": [
+      "小爱音箱 MiNA 云端",
+      "Xiaomi speakers (MiNA Cloud)"
+    ],
+    "summary": [
+      "可查看已授权小爱音箱的播放状态和音量。需要 MiNA 授权信息。不提供播放或调节音量操作。",
+      "View playback status and volume on authorized Xiaomi speakers. Playback and volume controls are unavailable."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/xiaomi-mina",
+    "anchor": "xiaomi-and-cameras"
+  },
+  {
+    "id": "xiaomi-router",
+    "name": [
+      "小米路由器局域网",
+      "Xiaomi router (LAN)"
+    ],
+    "summary": [
+      "可查看一台指定小米路由器的设备编号、2.4 GHz 和 5 GHz Wi-Fi 名称及启用情况。需能连接路由器。不会登录、改设置或扫描局域网。",
+      "Check one router’s ID, network names and enabled bands for 2.4 and 5 GHz without logging in or changing settings."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/xiaomi-router",
+    "anchor": "xiaomi-and-cameras"
+  },
+  {
+    "id": "mijia-camera-cloud",
+    "name": [
+      "米家摄像头云端事件",
+      "Xiaomi Home camera events (cloud)"
+    ],
+    "summary": [
+      "可查看中国区米家摄像头的看家事件数量、告警数量、事件时长和最近事件时间。需摄像头编号及账号授权。不显示画面、录像或图片。",
+      "Check event and alert counts, event duration and the latest event time for authorized cameras in mainland China. No video or images are included."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/mijia-camera-cloud",
+    "anchor": "xiaomi-and-cameras"
+  },
+  {
+    "id": "gree-lan",
+    "name": [
+      "格力 V1 局域网空调",
+      "Gree V1 air conditioners (LAN)"
+    ],
+    "summary": [
+      "可查看受支持格力 V1 Wi-Fi 空调的开关、模式、设定温度和风速。需局域网地址及 16 字节密钥。不支持 V2、云端连接或设备操作。",
+      "View power state, mode, setpoint and fan speed on supported Gree V1 units with a LAN address and a 16-byte key. V2 and device controls are unsupported."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居空调监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/gree-lan",
+    "anchor": "air-conditioners-and-sensors"
+  },
+  {
+    "id": "gree-cloud",
+    "name": [
+      "格力云端独立空调",
+      "Gree standalone air conditioners (cloud)"
+    ],
+    "summary": [
+      "可查看受支持格力独立空调的开关、模式、设定温度和风速。需已有 Gree+ 授权。首版要求 12 位 MAC 和 3.2 及以上协议，不提供设备操作。",
+      "Use Gree+ authorization to check power state, mode, setpoint and fan speed on standalone units with a 12-digit MAC and protocol 3.2 or later."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居空调监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/gree-cloud",
+    "anchor": "air-conditioners-and-sensors"
+  },
+  {
+    "id": "midea-lan",
+    "name": [
+      "美的局域网空调",
+      "Midea air conditioners (LAN)"
+    ],
+    "summary": [
+      "可查看部分美的家用空调的开关、模式、设定温度及设备返回的室内外温度。需设备地址、编号和已有授权信息。不支持 V1、商用空调或设备操作。",
+      "Check power state, mode, setpoint and available indoor and outdoor temperatures on supported residential units. V1 and commercial units are excluded."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居空调监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/midea-lan",
+    "anchor": "air-conditioners-and-sensors"
+  },
+  {
+    "id": "midea-cloud",
+    "name": [
+      "美居云端空调清单",
+      "Midea SmartHome AC inventory (cloud)"
+    ],
+    "summary": [
+      "可查看国内美居账号中空调的在线情况、型号、房间名和设备编号（云端有返回时）。需已有授权令牌。云端未提供温度、模式或功率。",
+      "View online status, model, room and device ID when available for a mainland China account. The list omits temperature, mode and power."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居空调监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/midea-cloud",
+    "anchor": "air-conditioners-and-sensors"
+  },
+  {
+    "id": "haier-cloud",
+    "name": [
+      "海尔智家云端空调",
+      "Haier air conditioners (cloud)"
+    ],
+    "summary": [
+      "可查看海尔云端明确提供的空调状态，例如温度、模式、风速和开关。需要已有会话凭据。没有返回的项目不会显示，也不提供设备操作。",
+      "View the temperature, mode, fan speed and power state reported by Haier Cloud for an authorized session. Missing fields are omitted."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居空调监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/haier-cloud",
+    "anchor": "air-conditioners-and-sensors"
+  },
+  {
+    "id": "tuya-cloud",
+    "name": [
+      "涂鸦云端温湿度传感器",
+      "Tuya temperature and humidity sensors (cloud)"
+    ],
+    "summary": [
+      "可查看已授权涂鸦家庭中 wsdcg 温湿度传感器返回的数值。需要涂鸦应用凭据、关联账号和支持区域。不换算单位、不查历史或操作设备。",
+      "Read temperature and humidity from wsdcg sensors in authorized Tuya homes. Values retain their original units and exclude history."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/tuya-cloud",
+    "anchor": "air-conditioners-and-sensors"
+  },
+  {
+    "id": "roborock-lan",
+    "name": [
+      "石头扫地机器人局域网",
+      "Roborock vacuums (LAN)"
+    ],
+    "summary": [
+      "可查看一台已授权石头扫地机器人的电量、状态、故障码、清扫时长和面积。需设备地址、授权密钥和支持的协议。不自动搜索设备，不提供清扫或回充操作。",
+      "Check battery, status, error code, cleaning time and area for one authorized vacuum by address and key. No discovery or controls are provided."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/roborock-lan",
+    "anchor": "robot-vacuums"
+  },
+  {
+    "id": "roborock-cloud",
+    "name": [
+      "石头云端扫地机器人",
+      "Roborock vacuums (cloud)"
+    ],
+    "summary": [
+      "可查看云端最近上报的扫地机在线情况、电量、工作状态和故障码。需家庭编号、服务器地址及已有会话信息。数据不是即时查询，不含设备操作或地图。",
+      "View the last reported online status, battery, operating state and error code. Cloud reports exclude live queries, controls and maps."
+    ],
+    "uses": [
+      [
+        "智能家居",
+        "家居设备接入"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/roborock-cloud",
+    "anchor": "robot-vacuums"
+  },
+  {
+    "id": "csg-power",
+    "name": [
+      "南方电网用电账户",
+      "China Southern Power Grid account"
+    ],
+    "summary": [
+      "可查看南方电网授权户号的余额、欠费和昨日用电量。需官方会话授权及客户编号。不适用于其他省网，也不办理缴费。",
+      "Check balance, arrears and yesterday’s energy consumption for an authorized China Southern Power Grid account. Payments are unavailable."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "住户用电"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/csg-power",
+    "anchor": "electricity-and-gas"
+  },
+  {
+    "id": "stategrid-power",
+    "name": [
+      "网上国网用电账户",
+      "State Grid account"
+    ],
+    "summary": [
+      "可查看授权家庭户号的余额和历史欠费。需已有会话信息。不提供日用电量、账单、充值或缴费。",
+      "Check balance and past arrears for an authorized household account. Daily usage, bills and payments are unavailable."
+    ],
+    "uses": [
+      [
+        "电力能源",
+        "住户用电"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/stategrid-power",
+    "anchor": "electricity-and-gas"
+  },
+  {
+    "id": "guizhou-gas",
+    "name": [
+      "贵州燃气户号",
+      "Guizhou Gas account"
+    ],
+    "summary": [
+      "可查看已绑定贵州燃气户号的余额和当前应缴金额。需已有授权会话和微信用户信息。不含账单、读表或缴费。",
+      "Check the balance and amount due for a linked Guizhou Gas account. Bills, meter readings and payments are unavailable."
+    ],
+    "uses": [
+      [
+        "公用事业",
+        "燃气账户"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/guizhou-gas",
+    "anchor": "electricity-and-gas"
+  },
+  {
+    "id": "open-meteo",
+    "name": [
+      "Open-Meteo 当前天气",
+      "Open-Meteo current weather"
+    ],
+    "summary": [
+      "可查看指定地点的当前天气、温湿度、体感、降水、气压、云量和风等信息。只需填写经纬度。不提供未来预报。",
+      "Enter coordinates to view current temperature, humidity, precipitation, pressure, cloud cover and wind. Forecasts are excluded."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "气象监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/open-meteo",
+    "anchor": "current-weather"
+  },
+  {
+    "id": "qweather",
+    "name": [
+      "和风天气当前实况",
+      "QWeather current weather"
+    ],
+    "summary": [
+      "可查看指定地点的当前温度、体感、湿度、云量、气压和风等信息。需自备 API Key 和可访问的服务地址。不提供预报或地点搜索。",
+      "Use your API key and service endpoint to view current temperature, humidity, cloud cover, pressure and wind. Forecasts and location search are excluded."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "气象监测"
+      ]
+    ],
+    "url": "https://r.thingspanel.cn/marketplace/plugins/device/qweather",
+    "anchor": "current-weather"
+  },
+  {
+    "id": "sl427",
+    "name": [
+      "水资源 SL/T 427—2021",
+      "Water resources SL/T 427—2021"
+    ],
+    "summary": [
+      "用于取用水计量和水位监测。请按项目确认接入方式和可用字段。",
+      "Monitor water use and water levels. Confirm the connection method and available fields for your project."
+    ],
+    "uses": [
+      [
+        "水利环保",
+        "水文监测"
+      ]
+    ],
+    "url": ""
+  },
+  {
+    "id": "rtmp",
+    "name": [
+      "RTMP 摄像头",
+      "RTMP cameras"
+    ],
+    "summary": [
+      "将摄像头编码的视频流推送到流媒体服务器。",
+      "Push encoded camera streams to a media server."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "",
+    "docs": [
+      [
+        "rtmp",
+        "RTMP 摄像头接入",
+        "RTMP camera setup"
+      ]
+    ]
+  },
+  {
+    "id": "rtsp",
+    "name": [
+      "RTSP 摄像头",
+      "RTSP cameras"
+    ],
+    "summary": [
+      "通过推流设备获取摄像头的 RTSP 视频流并转发到 SRS。",
+      "Use a streaming gateway to pull RTSP camera feeds and relay them to SRS."
+    ],
+    "uses": [
+      [
+        "安防消防",
+        "视频监控"
+      ]
+    ],
+    "url": "",
+    "docs": [
+      [
+        "rtsp",
+        "RTSP 摄像头接入",
+        "RTSP camera setup"
+      ]
+    ]
+  }
+]
