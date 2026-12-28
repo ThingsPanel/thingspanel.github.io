@@ -12,6 +12,19 @@ import ProtocolDirectory from '@site/src/components/ProtocolDirectory';
 
 <ProtocolDirectory />
 
+
+## HTTP 主动采集（只读） {#http-active-polling}
+
+设备或厂商 API 已经提供经授权的 HTTP(S) JSON GET 接口时，选择 [HTTP 主动采集（http-poll）](https://r.thingspanel.cn/marketplace/plugins/device/http-poll)。由插件主动请求数据，再通过服务接入映射为遥测。这与[HTTP 设备接入](./http.md)不同：后者由设备主动向 HTTP 适配器 POST 上报，也可走设备自身的命令长轮询机制。主动采集插件不接收上述设备 POST 上报，不下发指令，不写入目标接口。
+
+免费 Apache-2.0 插件 1.0.1 版本已经过资源中心资料审核。安装前由平台超管核对目标平台的签名可安装列表，确认对应版本与架构。仅 GitHub Release 资产公开，不代表平台默认安装列表已更新。
+
+- **超管必须显式配置** `HTTP_POLL_ALLOWED_CIDRS`，只填写获准访问的真实设备/API 地址或最小网段，例如单个设备 /32 或 /128。没有默认值，禁止 /0。不得加入共用管理网、平台后端或云元数据网段。应采用租户/设备隔离网络与出口访问策略；进程级 allowlist 不等于租户隔离。
+- 租户在服务接入配置填写 `poll_config` JSON 映射（接口地址、稳定设备标识、字段映射和采集间隔），认证信息单独填写相应接入点字段。优先 HTTPS，仅访问已获授权的接口，不把真实凭据写入模板或日志。运行时拒绝重定向，不执行写入操作。
+- 发现并绑定设备后，核对数值与单位，并检查当前数据、历史数据和更新时间。配置字段见[固定版本参数说明](https://github.com/ThingsPanel/thingspanel-connector-http-poll/blob/3f4a5f419ca369aee60238ba561fdfd55ea7d662/README.md)；其中历史候选状态不是当前发布证据。
+
+已核验的范围：1.0.1 精确公开镜像在[隔离的 ThingsPanel v1.4.10 Linux AMD64 合成设备验收](https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52194533389)中，对 T001/T007 代表性配置通过发现、绑定、当前与历史数据、在线状态和解绑检查。[镜像构建](https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52193671355)包含已核验的 AMD64 和 ARM64 镜像，但不代表 ARM64 全平台或真实设备验收。真实设备、固件、接入权限和目标网络需另行验证。
+
 ## 智能家居、电费、燃气和天气接入参数 {#choose-a-connector}
 
 以下参数表涵盖 **18 个开源免费插件**，共 19 种接入方式。目录中其他插件的使用条件请查看各自的资源详情。第三方服务可能需要另行注册账号、购买订阅或支付 API 调用费用。
@@ -20,7 +33,7 @@ import ProtocolDirectory from '@site/src/components/ProtocolDirectory';
 
 ### 安装插件并绑定设备 {#install-and-bind-a-device}
 
-1. **超级管理员**打开下表中的资源详情，点击**查看平台可安装列表**。确认平台的[签名安装目录](https://github.com/ThingsPanel/thingspanel-installer/releases/tag/plugin-connectors-v1.0.3)包含该插件，安装匹配的版本，检查服务是否运行。
+1. **超级管理员**打开下表中的资源详情，点击**查看平台可安装列表**。确认平台的[签名安装目录](https://github.com/ThingsPanel/thingspanel-installer/releases/tag/plugin-connectors-v1.0.4)包含该插件，安装匹配的版本，检查服务是否运行。
 2. **租户**打开**设备接入 → 三方接入**，选择对应插件，点击**新建接入**。给每个接入点填写唯一的 `source_id`，例如 `home-plug-01`。绑定后保持该编号不变。
 3. 按下表填写参数。局域网接入需确认运行插件的主机能访问设备。云端接入需使用对应地区已获授权的会话。请勿将凭据写入截图或日志。
 4. 保存后发现设备，先选择一台设备、一个户号、一路视频流或一个地点。如需设备模板，选择匹配的模板后确认绑定。打开**设备详情**，对照原应用或设备核对数值和单位，再等一次上报，检查更新时间是否前进。

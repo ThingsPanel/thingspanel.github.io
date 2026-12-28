@@ -12,6 +12,19 @@ Find your industry or use case, then open the relevant setup guide or resource p
 
 <ProtocolDirectory />
 
+
+## HTTP active polling (read-only) {#http-active-polling}
+
+Choose [HTTP active polling (http-poll)](https://r.thingspanel.cn/marketplace/plugins/device/http-poll) for a device or vendor API that already offers an authorized HTTP(S) JSON GET endpoint. The connector initiates the read and maps fields to telemetry through the service-access integration. This is different from [HTTP device access](./http.md), in which a device actively sends a POST report to the HTTP adapter (and can use its own command long-polling mechanism). HTTP polling cannot receive those device POST reports, send commands, or write to the target.
+
+The free Apache-2.0 connector version 1.0.1 is approved in the resource center. Before installing, the platform administrator must verify that the target platform's signed installable list includes the matching version and architecture. A published release asset alone does not establish availability in the default installable list.
+
+- The administrator **must explicitly configure** `HTTP_POLL_ALLOWED_CIDRS` with only approved device/API destination addresses or narrow CIDRs, for example an actual single device /32 or /128. There is no default and /0 is prohibited. Do not include shared management, platform backend or cloud metadata networks. Use isolated tenant/device network and egress controls; the process-level allowlist alone is not tenant isolation.
+- In the tenant's service access configuration, enter the `poll_config` JSON mapping (endpoint, stable device identity, field mappings and interval); enter authentication separately in the appropriate access-point fields. Prefer HTTPS, use only authorized endpoints, and keep secrets out of templates and logs. The runtime denies redirects and does not perform writes.
+- After discovery and binding, compare the readings and units, then check current/history data and freshness. For setup details see the [version-pinned configuration reference](https://github.com/ThingsPanel/thingspanel-connector-http-poll/blob/3f4a5f419ca369aee60238ba561fdfd55ea7d662/README.md). Its historical test-candidate status is not the current release evidence.
+
+Validation: the exact 1.0.1 public image passed [isolated ThingsPanel v1.4.10 Linux AMD64 synthetic acceptance](https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52194533389) for the T001/T007 fixture profiles (discovery, binding, current and history values, online status and unbinding). The [image build](https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52193671355) includes verified AMD64 and ARM64 image variants; this does not establish ARM64 full-platform or physical hardware acceptance. Validate real equipment, firmware, permissions and network constraints in the target environment.
+
 ## Smart home, utility and weather settings {#choose-a-connector}
 
 The tables below cover **18 free and open source plugins** with 19 configurations. Other plugins in the directory have their own terms. Third-party services may require an account, subscription or API fee.
@@ -20,7 +33,7 @@ These 18 plugins display data only. They do not operate appliances, process paym
 
 ### Install and bind a device {#install-and-bind-a-device}
 
-1. **Administrator** — Open the resource link in the tables below and choose **View installable plugins** (查看平台可安装列表). Check that your platform has the connector in its [signed catalog](https://github.com/ThingsPanel/thingspanel-installer/releases/tag/plugin-connectors-v1.0.3). Install the matching version and check that the service is running.
+1. **Administrator** — Open the resource link in the tables below and choose **View installable plugins** (查看平台可安装列表). Check that your platform has the connector in its [signed catalog](https://github.com/ThingsPanel/thingspanel-installer/releases/tag/plugin-connectors-v1.0.4). Install the matching version and check that the service is running.
 2. **Tenant** — Go to **Devices → Third-party Integrations** (设备接入 → 三方接入), select the connector and choose **New Access** (新建接入). Give each access point a unique, stable `source_id`, such as `home-plug-01`. Keep it unchanged after binding.
 3. Fill in the settings below. Check LAN reachability from the connector host. For cloud services, use an authorized session for the correct region. Keep credentials out of screenshots and logs.
 4. Save and run discovery. Select one device, account, stream or location. Choose the matching template if prompted and confirm the binding. Open **Device Details**, compare the value and unit with the original source, then wait for the next report and check that the timestamp advances.
