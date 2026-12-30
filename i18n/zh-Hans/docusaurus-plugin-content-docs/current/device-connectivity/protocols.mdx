@@ -24,6 +24,8 @@ import ProtocolDirectory from '@site/src/components/ProtocolDirectory';
 - 租户在服务接入配置填写 `poll_config` JSON 映射（接口地址、稳定设备标识、字段映射和采集间隔），认证信息单独填写相应接入点字段。优先 HTTPS，仅访问已获授权的接口，不把真实凭据写入模板或日志。运行时拒绝重定向，主动采集配置不会启用写入。
 - 发现并绑定设备后，核对数值与单位，并检查当前数据、历史数据和更新时间。配置字段和受管控制条件详见 [1.1.1 使用说明](https://github.com/ThingsPanel/thingspanel-connector-http-poll/blob/412932073e9263aa6adf35a2b35a7dbc0371b276/docs/marketplace-1.1.1.md)。
 
+1.1.1 验收：[官方签名默认 Pages 原版安装测试](https://github.com/ThingsPanel/thingspanel-installer/actions/runs/52349064481)在原版 ThingsPanel CE 1.4.10 上验证了精确签名 Linux AMD64 包的按需安装，T001/T007 基础回归及 T039/T053 合成设备的发现、绑定、当前与历史数据、在线、解绑，以及无效与过期样本拒绝和恢复。受管控制保持关闭，未覆盖真机或 ARM64 全平台验收。
+
 历史验收（针对 1.0.1，不代表 1.1.1 或真机验收）：1.0.1 精确公开镜像通过[隔离的 ThingsPanel v1.4.10 Linux AMD64 合成设备验收](https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52194533389)。[官方签名连接器 v1.0.4 发布](https://github.com/ThingsPanel/thingspanel-installer/releases/tag/plugin-connectors-v1.0.4)的[默认 Pages 原版安装测试](https://github.com/ThingsPanel/thingspanel-installer/actions/runs/52209369956)进一步验证了原版 Agent 按需下载安装并保留 HTTP 适配器 1.2.1、CIDR 无默认值和拒绝非法地址段及 IPv4/IPv6 /0，以及 T001/T007 合成配置的发现、绑定、当前与历史数据、在线状态和解绑。[镜像构建](https://github.com/ThingsPanel/thingspanel-connector-http-poll/actions/runs/52193671355)包含已核验的 AMD64 和 ARM64 镜像。本次仅对 Linux AMD64 的 P001 合成设备测试，不代表目录内每个插件、ARM64 全平台、真实外部服务或真机均已验收。真实设备、固件、接入权限和目标网络需另行验证。
 
 ## 智能家居、电费、燃气和天气接入参数 {#choose-a-connector}
